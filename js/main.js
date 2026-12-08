@@ -11,7 +11,7 @@
   function esc(s) { var d = document.createElement("div"); d.textContent = s; return d.innerHTML; }
 
   function placeholder(type) {
-    var hue = { plot: "#c98b4b", villa: "#a94a2e", house: "#8a5a3b" }[type] || "#a94a2e";
+    var hue = { plot: "#2f8f6b", villa: "#1b2a6b", house: "#3a5a8c" }[type] || "#a94a2e";
     var svg = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 260'><rect width='400' height='260' fill='" + hue + "'/><path d='M120 150 200 80l80 70v60H120z' fill='none' stroke='#fff6e8' stroke-width='6' stroke-linejoin='round' opacity='.75'/><rect x='185' y='160' width='30' height='50' fill='#fff6e8' opacity='.75'/></svg>";
     return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
   }
