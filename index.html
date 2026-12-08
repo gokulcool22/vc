@@ -7,6 +7,7 @@
 <meta name="description" content="Vasantham Constructions – 15 years of trusted real estate in Chennai. Affordable residential plots, villas and independent houses with legal verification and home loan assistance up to 80%.">
 <meta property="og:title" content="Vasantham Constructions – Chennai">
 <meta property="og:description" content="Affordable plots, villas & independent houses in Chennai. Legal verification included. Home loan assistance up to 80%.">
+<meta property="og:image" content="https://gokulcool22.github.io/vc/assets/og.png">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#0d1f37">
 <link rel="icon" href="assets/favicon.png" type="image/png">
@@ -55,6 +56,7 @@
       <a class="btn btn-ghost" href="#properties" data-i18n="cta.view">View Properties</a>
     </div>
   </div>
+<svg class="roofline" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60V46H170L330 12 470 42 620 4 800 46H1200V60Z" fill="#101827"/></svg>
 </section>
 
 <section class="highlights">
@@ -109,6 +111,19 @@
   </div>
 </section>
 
+<section id="process" class="section alt">
+  <div class="container">
+    <h2 class="center" data-i18n="steps.title">How it works</h2>
+    <p class="center sub" data-i18n="steps.sub"></p>
+    <ol class="steps">
+      <li><span class="step-n">1</span><h3 data-i18n="steps.1.t"></h3><p data-i18n="steps.1.d"></p></li>
+      <li><span class="step-n">2</span><h3 data-i18n="steps.2.t"></h3><p data-i18n="steps.2.d"></p></li>
+      <li><span class="step-n">3</span><h3 data-i18n="steps.3.t"></h3><p data-i18n="steps.3.d"></p></li>
+      <li><span class="step-n">4</span><h3 data-i18n="steps.4.t"></h3><p data-i18n="steps.4.d"></p></li>
+    </ol>
+  </div>
+</section>
+
 <section id="loans" class="loan">
   <div class="container loan-inner">
     <div>
@@ -149,7 +164,11 @@
     <div>
       <h2 data-i18n="contact.title">Let’s talk about your property</h2>
       <p data-i18n="contact.sub"></p>
-      <a class="btn btn-wa" data-wa="wa.general"><svg class="ic"><use href="#i-wa"/></svg><span data-i18n="cta.enquire">Enquire on WhatsApp</span></a>
+      <div class="contact-cta">
+        <a class="btn btn-wa" data-wa="wa.general"><svg class="ic"><use href="#i-wa"/></svg><span data-i18n="cta.enquire">Enquire on WhatsApp</span></a>
+        <a class="btn btn-ghost" id="cCall" href="#"><span data-i18n="cta.call">Call Us</span></a>
+      </div>
+      <p class="area"><svg class="ic"><use href="#i-pin"/></svg><span data-i18n="contact.area"></span></p>
     </div>
     <dl class="contact-list">
       <dt data-i18n="contact.phone">Phone</dt><dd><a id="cPhone" href="#"></a></dd>
@@ -164,6 +183,7 @@
 <footer class="footer">
   <div class="container">
     <p><strong>Vasantham Constructions</strong> · <span data-i18n="footer.tag"></span></p>
+    <p class="areas" data-i18n="footer.areas"></p>
     <p>© <span id="yr"></span> Vasantham Constructions. <span data-i18n="footer.rights"></span></p>
   </div>
 </footer>
