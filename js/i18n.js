@@ -1,7 +1,7 @@
 // English / Tamil strings. Elements use data-i18n="key" (text) or data-i18n-attr="attr:key".
 window.I18N = {
   en: {
-    "nav.about":"About","nav.services":"Services","nav.properties":"Properties","nav.loans":"Home Loans","nav.reviews":"Testimonials","nav.contact":"Contact",
+    "nav.skip":"Skip to content","nav.about":"About","nav.services":"Services","nav.properties":"Properties","nav.loans":"Home Loans","nav.reviews":"Testimonials","nav.contact":"Contact",
     "cta.enquire":"Enquire on WhatsApp","cta.view":"View Properties","cta.call":"Call Us","cta.enquireShort":"Enquire",
     "hero.eyebrow":"Chennai · 15 Years of Trust","hero.title":"Your own plot. Your own home.",
     "hero.sub":"For 15 years we have helped Chennai families buy land, build homes and settle in with confidence — fair prices, every document checked, and help with your home loan.",
@@ -41,7 +41,7 @@ window.I18N = {
     "wa.loan":"Hello Vasantham Constructions, I would like to know about home loan assistance."
   },
   ta: {
-    "nav.about":"எங்களைப் பற்றி","nav.services":"சேவைகள்","nav.properties":"சொத்துகள்","nav.loans":"வீட்டுக் கடன்","nav.reviews":"வாடிக்கையாளர் கருத்து","nav.contact":"தொடர்புக்கு",
+    "nav.skip":"உள்ளடக்கத்திற்குச் செல்ல","nav.about":"எங்களைப் பற்றி","nav.services":"சேவைகள்","nav.properties":"சொத்துகள்","nav.loans":"வீட்டுக் கடன்","nav.reviews":"வாடிக்கையாளர் கருத்து","nav.contact":"தொடர்புக்கு",
     "cta.enquire":"வாட்ஸ்அப்பில் விசாரிக்க","cta.view":"சொத்துகளைப் பார்க்க","cta.call":"அழைக்க","cta.enquireShort":"விசாரிக்க",
     "hero.eyebrow":"சென்னை · 15 ஆண்டுகால நம்பிக்கை","hero.title":"உங்கள் சொந்த மனை. உங்கள் சொந்த வீடு.",
     "hero.sub":"15 ஆண்டுகளாக சென்னை குடும்பங்கள் நிலம் வாங்கவும், வீடு கட்டவும், நிம்மதியாகக் குடியேறவும் உதவி வருகிறோம் — நியாயமான விலை, ஆவணங்கள் சரிபார்ப்பு, வீட்டுக் கடன் உதவி.",

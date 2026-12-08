@@ -228,3 +228,20 @@ a:focus-visible,.btn:focus-visible,.chip:focus-visible,.lang:focus-visible,.burg
 .area .ic{width:16px;height:16px;color:var(--gold)}
 .footer .areas{opacity:1;color:var(--muted);margin-bottom:6px}
 @media(max-width:640px){.contact-cta .btn{width:100%}}
+
+/* ===== responsive audit fixes ===== */
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--gold);color:var(--deep);padding:10px 16px;border-radius:8px;font-weight:600;text-decoration:none;transition:top .2s}
+.skip:focus{top:10px}
+.badge{font-size:.75rem}
+@media(max-width:640px){.hero{padding:40px 0 84px}.lead{margin-bottom:22px}.roofline{height:34px}}
+@media(max-width:640px) and (max-height:640px){.hero{padding:26px 0 64px}.hero h1{font-size:clamp(1.8rem,8vw,2.2rem);margin-bottom:10px}.lead{font-size:1rem;margin-bottom:16px}.eyebrow{margin-bottom:8px}.hero-cta{gap:10px}.hero-cta .btn{padding:11px 20px}}
+@media(max-height:480px) and (orientation:landscape){
+  body{padding-bottom:58px}
+  .mobile-bar{padding:6px 14px calc(6px + env(safe-area-inset-bottom))}
+  .hero{padding:24px 0 48px}.hero h1{font-size:1.8rem;margin-bottom:8px;max-width:none}
+  .lead{font-size:.95rem;margin-bottom:12px}.hero-cta{flex-wrap:nowrap}.hero-cta .btn{width:auto;padding:10px 18px}
+  .roofline{height:26px}.section{padding:44px 0}
+  html{scroll-padding-top:70px}
+}
+@media(max-height:480px) and (orientation:landscape){.mobile-bar{display:none}body{padding-bottom:0}.wa-float{display:grid;bottom:14px}}
+@media(max-width:640px) and (max-height:640px){html[lang=ta] .hero h1{font-size:1.55rem;line-height:1.4}html[lang=ta] .lead{font-size:.92rem;line-height:1.6}}
