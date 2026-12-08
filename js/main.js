@@ -31,6 +31,7 @@
         "<p>" + esc(p.desc[lang]) + "</p>" +
         '<a class="btn btn-wa btn-block" target="_blank" rel="noopener" href="' + wa(msg) + '"><svg class="ic"><use href="#i-wa"/></svg>' + esc(t("prop.enquire")) + "</a></div></article>";
     }).join("");
+    reveal(".prop");
   }
 
   function apply() {
@@ -48,6 +49,39 @@
     $("#yr").textContent = new Date().getFullYear();
     renderProps();
   }
+
+
+  /* ---- motion ---- */
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var io = (!reduce && "IntersectionObserver" in window) ? new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (!en.isIntersecting) return;
+      en.target.classList.add("in"); io.unobserve(en.target);
+      var n = en.target.querySelector("[data-count]"); if (n) countUp(n);
+    });
+  }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" }) : null;
+
+  function countUp(el) {
+    var end = parseInt(el.getAttribute("data-count"), 10), t0 = null;
+    function step(ts) {
+      t0 = t0 || ts; var k = Math.min((ts - t0) / 1300, 1);
+      el.textContent = Math.round(end * (1 - Math.pow(1 - k, 3)));
+      if (k < 1) requestAnimationFrame(step);
+    }
+    el.textContent = "0"; requestAnimationFrame(step);
+  }
+
+  function reveal(sel) {
+    if (!io) return;
+    $$(sel).forEach(function (el, i) {
+      if (el.classList.contains("reveal")) return;
+      el.classList.add("reveal");
+      el.style.setProperty("--d", (i % 4) * 0.09 + "s");
+      io.observe(el);
+    });
+  }
+  var header = $(".site-header");
+  window.addEventListener("scroll", function () { header.classList.toggle("scrolled", window.scrollY > 24); }, { passive: true });
 
   $("#langBtn").addEventListener("click", function () {
     lang = lang === "en" ? "ta" : "en"; localStorage.setItem("lang", lang); apply();
@@ -68,4 +102,5 @@
   document.addEventListener("click", function (e) { if (!e.target.closest(".nav")) closeMenu(); });
 
   apply();
+  reveal(".section h2,.section .sub,.split>*,.card,.quote,.filters,.loan-inner>*,.loan h2");
 })();
