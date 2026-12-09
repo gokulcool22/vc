@@ -7,7 +7,7 @@
 <meta name="description" content="Vasantham Constructions – 15 years of trusted real estate in Chennai. Affordable residential plots, villas and independent houses with legal verification and home loan assistance up to 80%.">
 <meta property="og:title" content="Vasantham Constructions – Chennai">
 <meta property="og:description" content="Affordable plots, villas & independent houses in Chennai. Legal verification included. Home loan assistance up to 80%.">
-<meta property="og:image" content="https://gokulcool22.github.io/vc/assets/og.png">
+<meta property="og:image" content="https://gokulcool22.github.io/vc/assets/og.jpg">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#0d1f37">
 <link rel="icon" href="assets/favicon.png" type="image/png">
@@ -33,6 +33,7 @@
     <nav id="menu" class="menu" aria-label="Main">
       <a href="#about" data-i18n="nav.about">About</a>
       <a href="#services" data-i18n="nav.services">Services</a>
+      <a href="#projects" data-i18n="nav.projects">Projects</a>
       <a href="#properties" data-i18n="nav.properties">Properties</a>
       <a href="#loans" data-i18n="nav.loans">Home Loans</a>
       <a href="#reviews" data-i18n="nav.reviews">Testimonials</a>
@@ -57,6 +58,7 @@
       <a class="btn btn-ghost" href="#properties" data-i18n="cta.view">View Properties</a>
     </div>
   </div>
+<figure class="hero-photo"><img data-proj="house-exterior-1" src="assets/projects/house-exterior-1.webp" srcset="assets/projects/house-exterior-1-sm.webp 520w, assets/projects/house-exterior-1.webp 1009w" sizes="400px" width="1009" height="992" alt="" fetchpriority="high"></figure>
 <svg class="roofline" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60V46H170L330 12 470 42 620 4 800 46H1200V60Z" fill="#101827"/></svg>
 </section>
 
@@ -81,7 +83,10 @@
         <li><svg class="ic"><use href="#i-check"/></svg><span data-i18n="about.v3">Quality at affordable prices</span></li>
       </ul>
     </div>
-    <div class="about-card" aria-hidden="true"><b data-count="15">15</b><span>YEARS</span></div>
+    <figure class="about-photo">
+      <img data-proj="house-exterior-2" src="assets/projects/house-exterior-2.webp" srcset="assets/projects/house-exterior-2-sm.webp 520w, assets/projects/house-exterior-2.webp 1088w" sizes="(min-width:960px) 480px, 92vw" width="1088" height="911" alt="" loading="lazy">
+      <div class="about-badge" aria-hidden="true"><b data-count="15">15</b><span>YEARS</span></div>
+    </figure>
   </div>
 </section>
 
@@ -98,7 +103,15 @@
   </div>
 </section>
 
-<section id="properties" class="section">
+<section id="projects" class="section">
+  <div class="container">
+    <h2 class="center" data-i18n="projects.title">Our Completed Projects</h2>
+    <p class="center sub" data-i18n="projects.sub"></p>
+    <div class="gallery" id="gallery"></div>
+  </div>
+</section>
+
+<section id="properties" class="section alt">
   <div class="container">
     <h2 class="center" data-i18n="prop.title">Featured Properties</h2>
     <p class="center sub" data-i18n="prop.sub"></p>
@@ -112,7 +125,7 @@
   </div>
 </section>
 
-<section id="process" class="section alt">
+<section id="process" class="section">
   <div class="container">
     <h2 class="center" data-i18n="steps.title">How it works</h2>
     <p class="center sub" data-i18n="steps.sub"></p>
@@ -198,6 +211,7 @@
 <script src="js/config.js"></script>
 <script src="js/i18n.js"></script>
 <script src="data/properties.js"></script>
+<script src="data/projects.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>
