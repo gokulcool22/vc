@@ -57,6 +57,8 @@
       if (p) im.alt = p.alt[lang];
     });
     renderProps();
+    updateEmi();
+    updateFinder();
     if (typeof renderGallery === "function") renderGallery();
     if (lb && !lb.hidden) { labelLb(); showLb(lbIdx); }
   }
@@ -162,6 +164,37 @@
       else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     }
   });
+  /* ---- EMI calculator + requirement picker ---- */
+  function rupees(n) { return "₹" + Math.round(n).toLocaleString("en-IN"); }
+  function updateEmi() {
+    var price = +$("#emiPrice").value, down = +$("#emiDown").value, rate = +$("#emiRate").value, years = +$("#emiYears").value;
+    var ok = price > 0 && down >= 20 && down <= 90 && rate >= 0 && rate <= 20 && years >= 1 && years <= 30;
+    var msg = t("emi.msg");
+    if (ok) {
+      var loan = price * (1 - down / 100), r = rate / 1200, n = Math.round(years * 12);
+      var emi = r ? loan * r * Math.pow(1 + r, n) / (Math.pow(1 + r, n) - 1) : loan / n;
+      $("#emiOut").textContent = rupees(emi);
+      $("#emiLoan").textContent = rupees(loan);
+      $("#emiInterest").textContent = rupees(emi * n - loan);
+      msg += "\n" + t("emi.price") + ": " + rupees(price) + "\n" + t("emi.loan") + ": " + rupees(loan) + "\n" + t("emi.years") + ": " + years;
+    } else {
+      $("#emiOut").textContent = "—"; $("#emiLoan").textContent = "—"; $("#emiInterest").textContent = "—";
+    }
+    $(".tool-result .note").textContent = t(ok ? "emi.note" : "emi.invalid");
+    $("#emiWa").href = wa(msg);
+  }
+  function updateFinder() {
+    var need = $('input[name="need"]:checked').value, area = $("#findArea").value.trim(), budget = $("#findBudget").value;
+    var msg = t("find.msg") + ": " + t("find." + need);
+    if (area) msg += "\n" + t("find.area") + ": " + area;
+    msg += "\n" + t("find.budget") + ": " + t("find." + budget);
+    $("#findWa").href = wa(msg);
+  }
+  $("#emiForm").addEventListener("input", updateEmi);
+  $("#emiForm").addEventListener("submit", function (e) { e.preventDefault(); });
+  $("#finder").addEventListener("input", updateFinder);
+  $("#finder").addEventListener("change", updateFinder);
+
   $("#langBtn").addEventListener("click", function () {
     lang = lang === "en" ? "ta" : "en"; localStorage.setItem("lang", lang); apply();
   });
@@ -181,5 +214,5 @@
   document.addEventListener("click", function (e) { if (!e.target.closest(".nav")) closeMenu(); });
 
   apply();
-  reveal(".section h2,.section .sub,.split>*,.card,.quote,.steps li,.filters,.loan-inner>*,.loan h2");
+  reveal(".section h2,.section .sub,.split>*,.card,.quote,.steps li,.filters,.loan-inner>*,.loan h2,.tool,.faq details");
 })();

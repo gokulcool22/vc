@@ -9,6 +9,8 @@
 <meta property="og:description" content="Affordable plots, villas & independent houses in Chennai. Legal verification included. Home loan assistance up to 80%.">
 <meta property="og:image" content="https://gokulcool22.github.io/vc/assets/og.jpg">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://gokulcool22.github.io/vc/">
+<link rel="canonical" href="https://gokulcool22.github.io/vc/">
 <meta name="theme-color" content="#0d1f37">
 <link rel="icon" href="assets/favicon.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,7 +18,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;600&family=Noto+Serif+Tamil:wght@600;700&family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/styles.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"RealEstateAgent","name":"Vasantham Constructions","areaServed":"Chennai, Tamil Nadu","description":"Residential plots, villas and independent houses in Chennai with legal verification and home loan assistance."}
+{"@context":"https://schema.org","@type":"RealEstateAgent","name":"Vasantham Constructions","url":"https://gokulcool22.github.io/vc/","telephone":"+919940237375","email":"vasanthamconstructions06@gmail.com","logo":"https://gokulcool22.github.io/vc/assets/logo.png","image":"https://gokulcool22.github.io/vc/assets/og.jpg","areaServed":"Chennai, Tamil Nadu","description":"Residential plots, villas and independent houses in Chennai with legal verification and home loan assistance."}
 </script>
 </head>
 <body>
@@ -149,7 +151,29 @@
   </div>
 </section>
 
-<section class="section">
+<section id="emi" class="section">
+  <div class="container">
+    <h2 class="center" data-i18n="emi.title">Home loan EMI calculator</h2>
+    <p class="center sub" data-i18n="emi.sub"></p>
+    <div class="tool">
+      <form id="emiForm" class="tool-fields" novalidate>
+        <label><span data-i18n="emi.price">Property price (₹)</span><input id="emiPrice" type="number" inputmode="numeric" min="100000" step="50000" value="3000000"></label>
+        <label><span data-i18n="emi.down">Down payment (%)</span><input id="emiDown" type="number" inputmode="numeric" min="20" max="90" step="1" value="20"></label>
+        <label><span data-i18n="emi.rate">Interest rate (% a year)</span><input id="emiRate" type="number" inputmode="decimal" min="0" max="20" step="0.05" value="8.5"></label>
+        <label><span data-i18n="emi.years">Loan period (years)</span><input id="emiYears" type="number" inputmode="numeric" min="1" max="30" step="1" value="20"></label>
+      </form>
+      <div class="tool-result" aria-live="polite">
+        <span data-i18n="emi.monthly">Estimated monthly EMI</span>
+        <strong id="emiOut">—</strong>
+        <dl><dt data-i18n="emi.loan">Loan amount</dt><dd id="emiLoan">—</dd><dt data-i18n="emi.interest">Total interest</dt><dd id="emiInterest">—</dd></dl>
+        <a class="btn btn-wa btn-block" id="emiWa" target="_blank" rel="noopener" href="#"><svg class="ic"><use href="#i-wa"/></svg><span data-i18n="emi.cta">Ask about this loan</span></a>
+        <p class="note" data-i18n="emi.note"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt">
   <div class="container">
     <h2 class="center" data-i18n="why.title">Why Choose Us</h2>
     <div class="cards">
@@ -173,7 +197,47 @@
   </div>
 </section>
 
-<section id="contact" class="section">
+<section id="faq" class="section alt">
+  <div class="container narrow">
+    <h2 class="center" data-i18n="faq.title">Common questions</h2>
+    <div class="faq">
+      <details><summary data-i18n="faq.1.q"></summary><p data-i18n="faq.1.a"></p></details>
+      <details><summary data-i18n="faq.2.q"></summary><p data-i18n="faq.2.a"></p></details>
+      <details><summary data-i18n="faq.3.q"></summary><p data-i18n="faq.3.a"></p></details>
+      <details><summary data-i18n="faq.4.q"></summary><p data-i18n="faq.4.a"></p></details>
+      <details><summary data-i18n="faq.5.q"></summary><p data-i18n="faq.5.a"></p></details>
+      <details><summary data-i18n="faq.6.q"></summary><p data-i18n="faq.6.a"></p></details>
+    </div>
+  </div>
+</section>
+
+<section id="finder" class="section">
+  <div class="container narrow">
+    <h2 class="center" data-i18n="find.title">Tell us what you need</h2>
+    <p class="center sub" data-i18n="find.sub"></p>
+    <div class="tool single">
+      <fieldset class="picks"><legend data-i18n="find.type">I am looking for</legend>
+        <label><input type="radio" name="need" value="plot" checked><span data-i18n="find.plot">A plot</span></label>
+        <label><input type="radio" name="need" value="house"><span data-i18n="find.house">A house or villa</span></label>
+        <label><input type="radio" name="need" value="build"><span data-i18n="find.build">Construction</span></label>
+        <label><input type="radio" name="need" value="sell"><span data-i18n="find.sell">To sell a property</span></label>
+      </fieldset>
+      <div class="tool-fields">
+        <label><span data-i18n="find.area">Preferred area</span><input id="findArea" type="text" maxlength="60" autocomplete="off"></label>
+        <label><span data-i18n="find.budget">Budget</span><select id="findBudget">
+          <option value="b0" data-i18n="find.b0">Not sure yet</option>
+          <option value="b1" data-i18n="find.b1">Below ₹25 lakhs</option>
+          <option value="b2" data-i18n="find.b2">₹25 – 50 lakhs</option>
+          <option value="b3" data-i18n="find.b3">₹50 lakhs – 1 crore</option>
+          <option value="b4" data-i18n="find.b4">Above ₹1 crore</option>
+        </select></label>
+      </div>
+      <a class="btn btn-wa btn-block" id="findWa" target="_blank" rel="noopener" href="#"><svg class="ic"><use href="#i-wa"/></svg><span data-i18n="find.cta">Send on WhatsApp</span></a>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="section alt">
   <div class="container split">
     <div>
       <h2 data-i18n="contact.title">Let’s talk about your property</h2>
