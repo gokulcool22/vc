@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://vc-tamil.vercel.app/sitemap.xml
