@@ -3,7 +3,7 @@
 window.PROPERTIES = [
   {
     id: "p1", type: "plot",
-    title: { en: "DTCP-Approved Residential Plots", ta: "DTCP அங்கீகாரம் பெற்ற குடியிருப்பு மனைகள்" },
+    title: { en: "Residential Plots", ta: "குடியிருப்பு மனைகள்" },
     location: { en: "Near Chennai Outskirts (sample)", ta: "சென்னை புறநகர் (மாதிரி)" },
     size: { en: "600 – 1,200 sq.ft", ta: "600 – 1,200 சதுர அடி" },
     price: { en: "From ₹ XX Lakhs (sample)", ta: "₹ XX லட்சம் முதல் (மாதிரி)" },
