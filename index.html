@@ -60,7 +60,16 @@
       <a class="btn btn-ghost" href="#properties" data-i18n="cta.view">View Properties</a>
     </div>
   </div>
-<figure class="hero-photo"><img data-proj="house-exterior-1" src="assets/projects/house-exterior-1.webp" srcset="assets/projects/house-exterior-1-sm.webp 520w, assets/projects/house-exterior-1.webp 1009w" sizes="400px" width="1009" height="992" alt="" fetchpriority="high"></figure>
+<figure class="hero-photo" id="heroPhoto"><img data-proj="house-exterior-1" src="assets/projects/house-exterior-1.webp" srcset="assets/projects/house-exterior-1-sm.webp 520w, assets/projects/house-exterior-1.webp 1009w" sizes="(min-width:960px) 400px, 92vw" width="1009" height="992" alt="" fetchpriority="high"><svg class="draw" viewBox="0 0 1009 992" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path pathLength="1" style="--i:0" d="M0 632H96V905"/><path pathLength="1" style="--i:1" d="M96 905H330"/><path pathLength="1" style="--i:2" d="M330 905V627H527V884H1009"/><path pathLength="1" style="--i:3" d="M190 566V345H361L432 334V110L843 94L854 682L540 688"/><path pathLength="1" style="--i:4" d="M843 112L564 122V140L745 134Q788 140 789 175L797 640"/><path pathLength="1" style="--i:5" d="M190 440L361 438H508V337L361 341V450"/><path pathLength="1" style="--i:6" d="M190 408H238Q240 345 300 343H360"/><path pathLength="1" style="--i:7" d="M190 566H426V627"/><path pathLength="1" style="--i:8" d="M274 570V790"/><path pathLength="1" style="--i:9" d="M365 170L428 164V277L392 279Z"/><path pathLength="1" style="--i:10" d="M637 226L775 220L779 432L643 436Z"/><path pathLength="1" style="--i:11" d="M649 241L760 237L766 420L652 424Z"/><path pathLength="1" style="--i:12" d="M649 270L761 267M650 300L762 297M651 330L763 327M651 360L764 357M652 390L765 387"/><path pathLength="1" style="--i:13" d="M430 185L789 173M430 212L789 200M431 245L637 239M431 275L637 268M508 337L637 334M508 367L638 362M508 400L640 396M508 429L642 425M426 552L796 542M426 610L797 598"/><path pathLength="1" style="--i:14" d="M680 188a23 23 0 1 0 46 0a23 23 0 1 0-46 0M267 390a19 19 0 1 0 38 0a19 19 0 1 0-38 0"/><path pathLength="1" style="--i:15" d="M283 519H377V557H283ZM414 373H456V415H414ZM812 497H838V648H815Z"/><path pathLength="1" style="--i:16" d="M112 795V635H330M112 690H330M112 795H330"/><path pathLength="1" style="--i:17" d="M135 635V795M164 635V795M193 635V795M222 635V795M250 635V795M279 635V795M308 635V795"/><path pathLength="1" style="--i:18" d="M535 780V628L1009 620M535 690L1009 682M535 787L1009 778M820 625V876"/><path pathLength="1" style="--i:19" d="M560 625V783M589 625V783M617 625V783M646 625V783M675 625V783M703 625V783M732 625V783M761 625V783M789 625V783M818 625V783M847 625V783M875 625V783M904 625V783M933 625V783M961 625V783M990 625V783"/><path pathLength="1" style="--i:20" d="M50 912H330M20 960H380V907M20 960V992M380 960V992"/></svg></figure>
+<script>
+/* Blueprint-to-photo: inline so the photo never flashes before the drawing starts. */
+(function (f) {
+  if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  f.classList.add("bp");
+  var o = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { f.classList.add("go"); o.disconnect(); } }, { threshold: 0.3 });
+  o.observe(f);
+})(document.getElementById("heroPhoto"));
+</script>
 <svg class="roofline" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60V46H170L330 12 470 42 620 4 800 46H1200V60Z" fill="#101827"/></svg>
 </section>
 
