@@ -101,11 +101,27 @@
     var g = $("#gallery"); if (!g) return;
     g.innerHTML = PR.map(function (p, i) {
       return '<button type="button" class="g-item" data-i="' + i + '" aria-label="' + esc(p.alt[lang]) + '">' +
-        '<img loading="lazy" src="' + p.thumb + '" width="' + p.tw + '" height="' + p.th + '" alt="' + esc(p.alt[lang]) + '">' +
-        "</button>";
+        '<img loading="lazy" src="' + p.thumb + '" srcset="' + p.thumb + " " + p.tw + "w, " + p.src + " " + p.w + 'w" sizes="(min-width:1100px) 270px, (min-width:640px) 32vw, 82vw" width="' + p.tw + '" height="' + p.th + '" alt="' + esc(p.alt[lang]) + '">' +
+        '<span class="g-name" aria-hidden="true">' + esc(p.name[lang]) + "</span></button>";
     }).join("");
     reveal(".g-item");
+    markSlide();
   }
+  /* phones: the gallery is a swipe row; highlight the photo nearest the centre */
+  var slideTick = false;
+  function markSlide() {
+    slideTick = false;
+    var g = $("#gallery"), items = $$(".g-item", g), mid = g.scrollLeft + g.clientWidth / 2, best = 0, gap = Infinity;
+    items.forEach(function (el, i) {
+      var d = Math.abs(el.offsetLeft - g.offsetLeft + el.offsetWidth / 2 - mid);
+      if (d < gap) { gap = d; best = i; }
+    });
+    items.forEach(function (el, i) { el.classList.toggle("on", i === best); });
+    $("#gCount").textContent = (best + 1) + " / " + items.length;
+  }
+  $("#gallery").addEventListener("scroll", function () {
+    if (!slideTick) { slideTick = true; requestAnimationFrame(markSlide); }
+  }, { passive: true });
   var lb, lbIdx = 0, lbOpener = null;
   function buildLb() {
     lb = document.createElement("div");
@@ -135,26 +151,50 @@
   function showLb(i) {
     lbIdx = (i + PR.length) % PR.length;
     var p = PR[lbIdx], img = $("img", lb);
-    img.src = p.src; img.alt = p.alt[lang];
+    img.width = p.w; img.height = p.h; img.src = p.src; img.alt = p.alt[lang];
     $("figcaption", lb).textContent = p.alt[lang] + "  ·  " + (lbIdx + 1) + " / " + PR.length;
     var n = new Image(); n.src = PR[(lbIdx + 1) % PR.length].src;
   }
   function openLb(i, opener) {
     if (!lb) buildLb();
     lbOpener = opener; labelLb(); showLb(i);
+    var from = opener.getBoundingClientRect();
     lb.hidden = false; document.body.style.overflow = "hidden";
     $(".lb-close", lb).focus();
+    if (canZoom()) {
+      var img = $("img", lb), anim = zoom(img, from, false);
+      /* hold the first frame until the full photo is decoded (max 400ms) */
+      anim.pause();
+      var go = function () { if (anim.playState === "paused") anim.play(); };
+      img.decode().then(go, go); setTimeout(go, 400);
+    }
+  }
+  /* wider screens: the photo grows out of its place in the gallery and back */
+  function canZoom() { return !reduce && window.innerWidth >= 640 && !!Element.prototype.animate; }
+  function zoom(img, r, back) {
+    var b = img.getBoundingClientRect();
+    var small = "translate(" + (r.left + r.width / 2 - b.left - b.width / 2) + "px," + (r.top + r.height / 2 - b.top - b.height / 2) + "px) scale(" + r.width / b.width + "," + r.height / b.height + ")";
+    return img.animate(back ? [{ transform: "none" }, { transform: small }] : [{ transform: small }, { transform: "none" }],
+      { duration: back ? 320 : 460, easing: "cubic-bezier(.2,.8,.2,1)", fill: back ? "forwards" : "none" });
   }
   function closeLb() {
     if (!lb || lb.hidden) return;
-    lb.hidden = true; document.body.style.overflow = "";
-    if (lbOpener) lbOpener.focus();
+    if (lb.classList.contains("closing")) return;
+    var img = $("img", lb), home = $$(".g-item")[lbIdx], r = home.getBoundingClientRect();
+    document.body.style.overflow = "";
+    if (canZoom() && r.bottom > 0 && r.top < window.innerHeight) {
+      img.getAnimations().forEach(function (a) { a.cancel(); });
+      lb.classList.add("closing");
+      var anim = zoom(img, r, true);
+      anim.onfinish = function () { lb.hidden = true; lb.classList.remove("closing"); anim.cancel(); };
+    } else lb.hidden = true;
+    if (lbOpener) (lbOpener.isConnected ? lbOpener : home).focus({ preventScroll: true });
   }
   document.addEventListener("click", function (e) {
     var b = e.target.closest(".g-item"); if (b) openLb(parseInt(b.getAttribute("data-i"), 10), b);
   });
   document.addEventListener("keydown", function (e) {
-    if (!lb || lb.hidden) return;
+    if (!lb || lb.hidden || lb.classList.contains("closing")) return;
     if (e.key === "Escape") closeLb();
     else if (e.key === "ArrowRight") showLb(lbIdx + 1);
     else if (e.key === "ArrowLeft") showLb(lbIdx - 1);

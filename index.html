@@ -66,7 +66,7 @@
 (function (f) {
   if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   f.classList.add("bp");
-  var o = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { f.classList.add("go"); o.disconnect(); } }, { threshold: 0.3 });
+  var o = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { f.classList.add("go"); o.disconnect(); } }, { threshold: 0.45, rootMargin: "0px 0px -80px 0px" });
   o.observe(f);
 })(document.getElementById("heroPhoto"));
 </script>
@@ -119,6 +119,7 @@
     <h2 class="center" data-i18n="projects.title">Our Completed Projects</h2>
     <p class="center sub" data-i18n="projects.sub"></p>
     <div class="gallery" id="gallery"></div>
+    <p class="g-count" id="gCount" aria-hidden="true"></p>
   </div>
 </section>
 
