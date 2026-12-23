@@ -66,7 +66,7 @@
 (function (f) {
   if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   f.classList.add("bp");
-  var o = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { f.classList.add("go"); o.disconnect(); } }, { threshold: 0.45, rootMargin: "0px 0px -80px 0px" });
+  var o = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { f.classList.add("go"); o.disconnect(); } }, { threshold: 0.25, rootMargin: "0px 0px -80px 0px" });
   o.observe(f);
 })(document.getElementById("heroPhoto"));
 </script>
@@ -141,12 +141,16 @@
   <div class="container">
     <h2 class="center" data-i18n="steps.title">How it works</h2>
     <p class="center sub" data-i18n="steps.sub"></p>
+    <div class="path" id="path">
+    <span class="path-line" aria-hidden="true"><i></i></span>
     <ol class="steps">
       <li><span class="step-n">1</span><h3 data-i18n="steps.1.t"></h3><p data-i18n="steps.1.d"></p></li>
       <li><span class="step-n">2</span><h3 data-i18n="steps.2.t"></h3><p data-i18n="steps.2.d"></p></li>
       <li><span class="step-n">3</span><h3 data-i18n="steps.3.t"></h3><p data-i18n="steps.3.d"></p></li>
       <li><span class="step-n">4</span><h3 data-i18n="steps.4.t"></h3><p data-i18n="steps.4.d"></p></li>
     </ol>
+    <svg class="path-home" viewBox="0 0 48 48" aria-hidden="true"><path pathLength="1" d="M5 24L24 7L43 24M11 20V41H37V20M20 41V29H28V41"/></svg>
+    </div>
   </div>
 </section>
 

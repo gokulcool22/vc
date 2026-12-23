@@ -219,7 +219,6 @@ a:focus-visible,.btn:focus-visible,.chip:focus-visible,.lang:focus-visible,.burg
 @media(min-width:640px){.steps{grid-template-columns:1fr 1fr}}
 @media(min-width:960px){
   .steps{grid-template-columns:repeat(4,1fr);gap:20px}
-  .steps li:not(:last-child)::after{content:"";position:absolute;top:46px;right:-21px;width:20px;height:2px;background:var(--gold)}
 }
 
 .contact-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
@@ -348,3 +347,25 @@ a:focus-visible,.btn:focus-visible,.chip:focus-visible,.lang:focus-visible,.burg
 }
 .lb.closing{background:transparent;transition:background .32s;pointer-events:none}
 .lb.closing .lb-btn,.lb.closing figcaption{opacity:0;transition:opacity .15s}
+
+/* ===== 3. path to your home (How it works) ===== */
+.path{position:relative;--p:1}
+.path-line{position:absolute;left:21px;top:22px;bottom:44px;width:3px;border-radius:3px;background:var(--line);overflow:hidden}
+.path-line i{position:absolute;inset:0;background:var(--gold);transform:scaleY(var(--p));transform-origin:0 0}
+.path .steps{grid-template-columns:1fr;padding-left:62px}
+.path .step-n{position:absolute;left:-62px;top:0;margin:0;border:2px solid var(--gold);transition:background .45s,color .45s,border-color .45s,box-shadow .45s}
+.path .steps li{transition:border-color .45s}
+.path-home{display:block;width:44px;height:44px;margin-top:22px;fill:none;stroke:var(--gold);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.path.live li:not(.lit) .step-n{background:var(--navy);color:var(--muted);border-color:var(--line)}
+.path.live .lit .step-n{box-shadow:0 0 0 6px rgba(213,165,117,.18)}
+.path.live .steps li.lit{border-color:rgba(213,165,117,.55)}
+.path-home path{stroke-dasharray:1;stroke-dashoffset:0;transition:stroke-dashoffset 1s ease-in-out,opacity .2s}
+.path.live .path-home:not(.lit) path{stroke-dashoffset:1;opacity:0}
+@media(min-width:960px){
+  .path{padding:66px 0 0}
+  .path-line{left:0;right:52px;top:20px;bottom:auto;width:auto;height:3px}
+  .path-line i{transform:scaleX(var(--p))}
+  .path .steps{grid-template-columns:repeat(4,1fr);padding-left:0}
+  .path .step-n{left:0;top:-67px}
+  .path-home{position:absolute;right:0;top:-4px;margin:0}
+}

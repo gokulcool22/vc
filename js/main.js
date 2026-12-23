@@ -96,6 +96,32 @@
   window.addEventListener("scroll", function () { header.classList.toggle("scrolled", window.scrollY > 24); }, { passive: true });
 
 
+  /* ---- "How it works" path: a gold line drawn by scrolling ---- */
+  (function () {
+    var box = $("#path"); if (!box || reduce) return;
+    var line = $(".path-line", box), dots = $$(".step-n", box), home = $(".path-home", box), max = 0, tick = false;
+    box.classList.add("live");
+    function draw() {
+      tick = false;
+      var wide = window.innerWidth >= 960, r = line.getBoundingClientRect(), vh = window.innerHeight, p;
+      if (wide) p = (vh * 0.85 - r.top) / (vh * 0.45);      /* across, while the row rises up the screen */
+      else p = (vh * 0.62 - r.top) / r.height;              /* down, following the reader */
+      p = Math.max(0, Math.min(1, p));
+      if (p <= max) return;                                 /* never un-draws */
+      max = p;
+      box.style.setProperty("--p", p.toFixed(4));
+      dots.forEach(function (d, i) {
+        var li = d.parentNode, at = wide ? li.offsetLeft / box.offsetWidth : (li.offsetTop - line.offsetTop + 22) / line.offsetHeight;
+        if (p >= at) li.classList.add("lit");
+      });
+      if (p >= 0.995) home.classList.add("lit");
+    }
+    function queue() { if (!tick) { tick = true; requestAnimationFrame(draw); } }
+    window.addEventListener("scroll", queue, { passive: true });
+    window.addEventListener("resize", queue);
+    draw();
+  })();
+
   /* ---- project gallery + lightbox ---- */
   function renderGallery() {
     var g = $("#gallery"); if (!g) return;
@@ -162,11 +188,15 @@
     lb.hidden = false; document.body.style.overflow = "hidden";
     $(".lb-close", lb).focus();
     if (canZoom()) {
-      var img = $("img", lb), anim = zoom(img, from, false);
-      /* hold the first frame until the full photo is decoded (max 400ms) */
-      anim.pause();
-      var go = function () { if (anim.playState === "paused") anim.play(); };
-      img.decode().then(go, go); setTimeout(go, 400);
+      /* the photo needs its real size before it can grow from the thumbnail; wait 600ms at most */
+      var img = $("img", lb), started = false;
+      img.style.visibility = "hidden";
+      var go = function () {
+        if (started) return; started = true;
+        img.style.visibility = "";
+        if (!lb.hidden && !lb.classList.contains("closing") && img.getBoundingClientRect().width) zoom(img, from, false);
+      };
+      img.decode().then(go, go); setTimeout(go, 600);
     }
   }
   /* wider screens: the photo grows out of its place in the gallery and back */
@@ -190,6 +220,10 @@
     } else lb.hidden = true;
     if (lbOpener) (lbOpener.isConnected ? lbOpener : home).focus({ preventScroll: true });
   }
+  /* fetch the full photo as soon as the pointer is over its thumbnail */
+  $("#gallery").addEventListener("pointerover", function (e) {
+    var b = e.target.closest(".g-item"); if (b) new Image().src = PR[parseInt(b.getAttribute("data-i"), 10)].src;
+  });
   document.addEventListener("click", function (e) {
     var b = e.target.closest(".g-item"); if (b) openLb(parseInt(b.getAttribute("data-i"), 10), b);
   });
