@@ -79,6 +79,7 @@ html[lang=ta] .lead{font-size:1.05rem;line-height:1.75}
 .facts{display:grid;border-top:1px solid var(--line-d)}
 .facts li{list-style:none;display:grid;grid-template-columns:7.2em 1fr;align-items:baseline;gap:14px;padding:15px 0;border-bottom:1px solid var(--line-d);color:var(--gold-l);line-height:1.4}
 .facts li:last-child{border-bottom:0}
+.facts span{display:block;text-wrap:balance}
 .facts strong{font:600 1.35rem/1.2 var(--head);color:var(--gold)}
 html[lang=ta] .facts strong{font-size:1.1rem;line-height:1.4}
 @media(max-width:639px){.hero-cta .btn{width:100%}}
@@ -244,7 +245,7 @@ html[lang=ta] .faq summary{font-size:1.08rem;line-height:1.5}
 .lb.closing .lb-btn,.lb.closing figcaption{opacity:0}
 
 /* festive season (html.festive is set by date in index.html) */
-.ribbon,.star{display:none}
+.ribbon,.star,.garland{display:none}
 .festive:not(.no-ribbon) .ribbon{display:flex;align-items:center;justify-content:center;gap:4px 18px;position:relative;z-index:60;min-height:46px;padding:2px 54px 2px 20px;background:var(--gold);color:var(--deep)}
 .ribbon p{font-weight:500;line-height:1.35}
 .ribbon-wa{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:var(--deep);font-weight:600;white-space:nowrap;text-underline-offset:4px}
@@ -255,8 +256,14 @@ html[lang=ta] .faq summary{font-size:1.08rem;line-height:1.5}
 .star i{display:block;width:1px;height:6px;margin:0 auto -3px;background:var(--gold)}
 .star svg{width:100%;overflow:visible}
 .star .f0{fill:#ffd796}.star .f1{fill:#dd8a3c}.star .hub{fill:#fff3d6}.star .tassel{display:none}
+.festive .garland{display:block;position:absolute;z-index:2;inset:0 0 auto;height:72px;pointer-events:none;background:url(../assets/festive/garland.svg) 50% 0/360px 72px repeat-x}
+.garland::before,.garland::after{content:"";position:absolute;inset:0;background:url(../assets/festive/glow-a.svg) 50% 0/360px 72px repeat-x;animation:twinkle 4s ease-in-out infinite}
+.garland::after{background-image:url(../assets/festive/glow-b.svg);animation-delay:-2s}
+@keyframes twinkle{50%{opacity:.25}}
+.footer{position:relative}.festive .footer{padding-top:100px}
 @keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
-@media(max-width:639px){.festive .hero-grid{padding-top:58px}}
+@media(max-width:639px){.festive .hero-grid{padding-top:104px}.festive .star{top:24px}}
+@media(min-width:640px){.festive .hero-grid{padding-top:104px}}
 @media(min-width:900px){.festive .star{width:92px;right:auto;left:calc(50% + 22px)}.star i{height:44px}.star .tassel{display:block;fill:none;stroke:#dd8a3c;stroke-width:2.5;stroke-linecap:round}}
 
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
