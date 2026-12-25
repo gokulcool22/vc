@@ -15,7 +15,7 @@
 <link rel="icon" href="assets/favicon.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;600&family=Noto+Serif+Tamil:wght@600;700&family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anek+Tamil:wght@400;600&family=Hind+Madurai:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/styles.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"RealEstateAgent","name":"Vasantham Constructions","url":"https://vc-tamil.vercel.app/","telephone":"+919940237375","email":"vasanthamconstructions06@gmail.com","logo":"https://vc-tamil.vercel.app/assets/logo.png","image":"https://vc-tamil.vercel.app/assets/og.jpg","areaServed":"Chennai, Tamil Nadu","description":"Residential plots, villas and independent houses in Chennai with legal verification and home loan assistance."}
@@ -34,7 +34,7 @@
 </script>
 </head>
 <body>
-<a class="skip" href="#about" data-i18n="nav.skip">Skip to content</a>
+<a class="skip" href="#projects" data-i18n="nav.skip">Skip to content</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-wa" viewBox="0 0 32 32"><path fill="currentColor" d="M16 3C9.4 3 4 8.3 4 14.9c0 2.3.7 4.5 1.9 6.3L4 29l7.9-2c1.7.9 3.6 1.4 5.6 1.4 6.600 0 12-5.300 12-11.900C29.500 8.300 22.600 3 16 3zm6.800 16.800c-.3.800-1.700 1.600-2.400 1.600-.6.100-1.400.1-2.200-.1-.5-.2-1.200-.4-2-.8-3.500-1.500-5.800-5-6-5.300-.2-.2-1.400-1.900-1.400-3.600s.9-2.600 1.200-2.900c.3-.3.700-.4.900-.4h.7c.2 0 .5-.1.800.6l1 2.500c.1.200.1.400 0 .6l-.4.600-.5.600c-.2.200-.4.400-.2.800.2.400 1 1.600 2.100 2.600 1.400 1.200 2.600 1.600 3 1.800.4.200.6.100.8-.1l1-1.200c.3-.3.500-.2.800-.1l2.400 1.100c.3.200.5.300.6.400.1.200.1.800-.2 1.500z"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M5 12.500l4.500 4.500L19 7.500"/></symbol>
@@ -51,13 +51,12 @@
   <div class="container nav">
     <a href="#top" class="brand" aria-label="Vasantham Constructions"><img src="assets/logo.png" alt="Vasantham Construction &amp; Builders" class="logo"></a>
     <nav id="menu" class="menu" aria-label="Main">
-      <a href="#about" data-i18n="nav.about">About</a>
-      <a href="#services" data-i18n="nav.services">Services</a>
-      <a href="#projects" data-i18n="nav.projects">Projects</a>
-      <a href="#properties" data-i18n="nav.properties">Properties</a>
-      <a href="#loans" data-i18n="nav.loans">Home Loans</a>
-      <a href="#reviews" data-i18n="nav.reviews">Testimonials</a>
-      <a href="#contact" data-i18n="nav.contact">Contact</a>
+      <a href="#projects" data-i18n="nav.projects"></a>
+      <a href="#properties" data-i18n="nav.properties" data-listings hidden></a>
+      <a href="#services" data-i18n="nav.services"></a>
+      <a href="#loans" data-i18n="nav.loans"></a>
+      <a href="#about" data-i18n="nav.about"></a>
+      <a href="#contact" data-i18n="nav.contact"></a>
     </nav>
     <div class="nav-actions">
       <button class="lang" id="langBtn" type="button" aria-label="Switch language">தமிழ்</button>
@@ -70,96 +69,74 @@
 <main>
 <section class="hero">
   <div class="star" aria-hidden="true"><i></i><svg viewBox="0 0 120 150"><path class="f0" d="M60 60L60.0 6.0L73.5 41.4Z"/><path class="f1" d="M60 60L73.5 41.4L111.4 43.3Z"/><path class="f0" d="M60 60L111.4 43.3L81.9 67.1Z"/><path class="f1" d="M60 60L81.9 67.1L91.7 103.7Z"/><path class="f0" d="M60 60L91.7 103.7L60.0 83.0Z"/><path class="f1" d="M60 60L60.0 83.0L28.3 103.7Z"/><path class="f0" d="M60 60L28.3 103.7L38.1 67.1Z"/><path class="f1" d="M60 60L38.1 67.1L8.6 43.3Z"/><path class="f0" d="M60 60L8.6 43.3L46.5 41.4Z"/><path class="f1" d="M60 60L46.5 41.4L60.0 6.0Z"/><circle cx="60" cy="60" r="5" class="hub"/><path class="tassel" d="M60 82V112M60 112L52 146M60 112L57 148M60 112L63 148M60 112L68 146"/></svg></div>
-  <div class="container hero-inner">
-    <p class="eyebrow" data-i18n="hero.eyebrow">Chennai · 15 Years of Trust</p>
-    <h1 data-i18n="hero.title">Build your dream home, the right way.</h1>
-    <p class="lead" data-i18n="hero.sub">Affordable plots, villas and independent houses across Chennai and nearby districts.</p>
-    <div class="hero-cta">
-      <a class="btn btn-wa" data-wa="wa.general"><svg class="ic"><use href="#i-wa"/></svg><span data-i18n="cta.enquire">Enquire on WhatsApp</span></a>
-      <a class="btn btn-ghost" href="#properties" data-i18n="cta.view">View Properties</a>
-    </div>
-  </div>
-<figure class="hero-photo" id="heroPhoto"><img data-proj="house-exterior-1" src="assets/projects/house-exterior-1.webp" srcset="assets/projects/house-exterior-1-sm.webp 520w, assets/projects/house-exterior-1.webp 1009w" sizes="(min-width:960px) 400px, 92vw" width="1009" height="992" alt="" fetchpriority="high"><svg class="draw" viewBox="0 0 1009 992" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path pathLength="1" style="--i:0" d="M0 632H96V905"/><path pathLength="1" style="--i:1" d="M96 905H330"/><path pathLength="1" style="--i:2" d="M330 905V627H527V884H1009"/><path pathLength="1" style="--i:3" d="M190 566V345H361L432 334V110L843 94L854 682L540 688"/><path pathLength="1" style="--i:4" d="M843 112L564 122V140L745 134Q788 140 789 175L797 640"/><path pathLength="1" style="--i:5" d="M190 440L361 438H508V337L361 341V450"/><path pathLength="1" style="--i:6" d="M190 408H238Q240 345 300 343H360"/><path pathLength="1" style="--i:7" d="M190 566H426V627"/><path pathLength="1" style="--i:8" d="M274 570V790"/><path pathLength="1" style="--i:9" d="M365 170L428 164V277L392 279Z"/><path pathLength="1" style="--i:10" d="M637 226L775 220L779 432L643 436Z"/><path pathLength="1" style="--i:11" d="M649 241L760 237L766 420L652 424Z"/><path pathLength="1" style="--i:12" d="M649 270L761 267M650 300L762 297M651 330L763 327M651 360L764 357M652 390L765 387"/><path pathLength="1" style="--i:13" d="M430 185L789 173M430 212L789 200M431 245L637 239M431 275L637 268M508 337L637 334M508 367L638 362M508 400L640 396M508 429L642 425M426 552L796 542M426 610L797 598"/><path pathLength="1" style="--i:14" d="M680 188a23 23 0 1 0 46 0a23 23 0 1 0-46 0M267 390a19 19 0 1 0 38 0a19 19 0 1 0-38 0"/><path pathLength="1" style="--i:15" d="M283 519H377V557H283ZM414 373H456V415H414ZM812 497H838V648H815Z"/><path pathLength="1" style="--i:16" d="M112 795V635H330M112 690H330M112 795H330"/><path pathLength="1" style="--i:17" d="M135 635V795M164 635V795M193 635V795M222 635V795M250 635V795M279 635V795M308 635V795"/><path pathLength="1" style="--i:18" d="M535 780V628L1009 620M535 690L1009 682M535 787L1009 778M820 625V876"/><path pathLength="1" style="--i:19" d="M560 625V783M589 625V783M617 625V783M646 625V783M675 625V783M703 625V783M732 625V783M761 625V783M789 625V783M818 625V783M847 625V783M875 625V783M904 625V783M933 625V783M961 625V783M990 625V783"/><path pathLength="1" style="--i:20" d="M50 912H330M20 960H380V907M20 960V992M380 960V992"/></svg><svg class="lights" viewBox="0 0 1009 992" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path class="wire" d="M190 347Q243 372 296 344M296 344Q349 368 402 341M402 341Q455 366 508 338M430 112Q482 138 533 108M533 108Q585 134 636 104M636 104Q688 131 740 101M740 101Q791 127 843 97"/><g class="bulb g" style="--i:0" transform="translate(208 362)"><circle class="halo" r="30"/><circle r="9"/></g><g class="bulb r" style="--i:1" transform="translate(243 366)"><circle class="halo" r="30"/><circle r="9"/></g><g class="bulb g" style="--i:2" transform="translate(278 360)"><circle class="halo" r="30"/><circle r="9"/></g><g class="bulb e" style="--i:3" transform="translate(314 359)"><circle class="halo" r="30"/><circle r="9"/></g><g class="bulb g" style="--i:4" transform="translate(349 364)"><circle class="halo" r="30"/><circle r="9"/></g><g class="bulb r" style="--i:5" transform="translate(384 357)"><circle class="halo" r="30"/><circle r="9"/></g><g class="bulb g" style="--i:6" transform="translate(420 356)"><circle class="halo" r="30"/><circle r="9"/></g><g class="bulb e" style="--i:7" transform="translate(455 360)"><circle class="halo" r="30"/><circle r="9"/></g><g class="bulb g" style="--i:8" transform="translate(490 354)"><circle class="halo" r="30"/><circle r="9"/></g><g class="bulb r" style="--i:9" transform="translate(447 127)"><circle class="halo" r="30"/><circle r="9"/></g><g class="bulb g" style="--i:10" transform="translate(482 132)"><circle class="halo" r="30"/><circle r="9"/></g><g class="bulb e" style="--i:11" transform="translate(516 125)"><circle class="halo" r="30"/><circle r="9"/></g><g class="bulb g" style="--i:12" transform="translate(550 123)"><circle class="halo" r="30"/><circle r="9"/></g><g class="bulb r" style="--i:13" transform="translate(585 128)"><circle class="halo" r="30"/><circle r="9"/></g><g class="bulb g" style="--i:14" transform="translate(619 121)"><circle class="halo" r="30"/><circle r="9"/></g><g class="bulb e" style="--i:15" transform="translate(654 120)"><circle class="halo" r="30"/><circle r="9"/></g><g class="bulb g" style="--i:16" transform="translate(688 125)"><circle class="halo" r="30"/><circle r="9"/></g><g class="bulb r" style="--i:17" transform="translate(723 117)"><circle class="halo" r="30"/><circle r="9"/></g><g class="bulb g" style="--i:18" transform="translate(757 116)"><circle class="halo" r="30"/><circle r="9"/></g><g class="bulb e" style="--i:19" transform="translate(791 121)"><circle class="halo" r="30"/><circle r="9"/></g><g class="bulb g" style="--i:20" transform="translate(826 113)"><circle class="halo" r="30"/><circle r="9"/></g></svg></figure>
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <h1 data-i18n="hero.title"></h1>
+        <p class="lead" data-i18n="hero.sub"></p>
+        <div class="hero-cta">
+          <a class="btn btn-wa" data-wa="wa.general"><svg class="ic"><use href="#i-wa"/></svg><span data-i18n="cta.enquire"></span></a>
+          <a class="btn btn-line" href="#projects" data-i18n="cta.view"></a>
+        </div>
+      </div>
+      <figure class="hero-photo"><div class="frame" id="heroPhoto"><img data-proj="house-exterior-1" src="assets/projects/house-exterior-1.webp" srcset="assets/projects/house-exterior-1-sm.webp 520w, assets/projects/house-exterior-1.webp 1009w" sizes="(min-width:900px) 560px, 92vw" width="1009" height="992" alt="" fetchpriority="high"><svg class="draw" viewBox="0 0 1009 992" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path pathLength="1" style="--i:0" d="M0 632H96V905"/><path pathLength="1" style="--i:1" d="M96 905H330"/><path pathLength="1" style="--i:2" d="M330 905V627H527V884H1009"/><path pathLength="1" style="--i:3" d="M190 566V345H361L432 334V110L843 94L854 682L540 688"/><path pathLength="1" style="--i:4" d="M843 112L564 122V140L745 134Q788 140 789 175L797 640"/><path pathLength="1" style="--i:5" d="M190 440L361 438H508V337L361 341V450"/><path pathLength="1" style="--i:6" d="M190 408H238Q240 345 300 343H360"/><path pathLength="1" style="--i:7" d="M190 566H426V627"/><path pathLength="1" style="--i:8" d="M274 570V790"/><path pathLength="1" style="--i:9" d="M365 170L428 164V277L392 279Z"/><path pathLength="1" style="--i:10" d="M637 226L775 220L779 432L643 436Z"/><path pathLength="1" style="--i:11" d="M649 241L760 237L766 420L652 424Z"/><path pathLength="1" style="--i:12" d="M649 270L761 267M650 300L762 297M651 330L763 327M651 360L764 357M652 390L765 387"/><path pathLength="1" style="--i:13" d="M430 185L789 173M430 212L789 200M431 245L637 239M431 275L637 268M508 337L637 334M508 367L638 362M508 400L640 396M508 429L642 425M426 552L796 542M426 610L797 598"/><path pathLength="1" style="--i:14" d="M680 188a23 23 0 1 0 46 0a23 23 0 1 0-46 0M267 390a19 19 0 1 0 38 0a19 19 0 1 0-38 0"/><path pathLength="1" style="--i:15" d="M283 519H377V557H283ZM414 373H456V415H414ZM812 497H838V648H815Z"/><path pathLength="1" style="--i:16" d="M112 795V635H330M112 690H330M112 795H330"/><path pathLength="1" style="--i:17" d="M135 635V795M164 635V795M193 635V795M222 635V795M250 635V795M279 635V795M308 635V795"/><path pathLength="1" style="--i:18" d="M535 780V628L1009 620M535 690L1009 682M535 787L1009 778M820 625V876"/><path pathLength="1" style="--i:19" d="M560 625V783M589 625V783M617 625V783M646 625V783M675 625V783M703 625V783M732 625V783M761 625V783M789 625V783M818 625V783M847 625V783M875 625V783M904 625V783M933 625V783M961 625V783M990 625V783"/><path pathLength="1" style="--i:20" d="M50 912H330M20 960H380V907M20 960V992M380 960V992"/></svg></div><figcaption data-i18n="hero.cap"></figcaption></figure>
 <script>
 /* Blueprint-to-photo: inline so the photo never flashes before the drawing starts. */
 (function (f) {
   if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   f.classList.add("bp");
-  var o = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { f.classList.add("go"); o.disconnect(); } }, { threshold: 0.25, rootMargin: "0px 0px -80px 0px" });
+  var o = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { f.classList.add("go"); o.disconnect(); } }, { threshold: 0.1, rootMargin: "0px 0px -80px 0px" });
   o.observe(f);
 })(document.getElementById("heroPhoto"));
 </script>
-<svg class="roofline" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60V46H170L330 12 470 42 620 4 800 46H1200V60Z" fill="#101827"/></svg>
-</section>
-
-<section class="highlights">
-  <div class="container grid4">
-    <div><strong data-i18n="hl.1.t">15 Years</strong><span data-i18n="hl.1.d">of real estate experience</span></div>
-    <div><strong data-i18n="hl.2.t">Legal Check</strong><span data-i18n="hl.2.d">included with every property</span></div>
-    <div><strong data-i18n="hl.3.t">Up to 80%</strong><span data-i18n="hl.3.d">home loan assistance*</span></div>
-    <div><strong data-i18n="hl.4.t">Affordable</strong><span data-i18n="hl.4.d">pricing, uncompromised quality</span></div>
-  </div>
-</section>
-
-<section id="about" class="section">
-  <div class="container split">
-    <div>
-      <h2 data-i18n="about.title">About Vasantham Constructions</h2>
-      <p data-i18n="about.p1"></p>
-      <p data-i18n="about.p2"></p>
-      <ul class="ticks">
-        <li><svg class="ic"><use href="#i-check"/></svg><span data-i18n="about.v1">Transparent dealings</span></li>
-        <li><svg class="ic"><use href="#i-check"/></svg><span data-i18n="about.v2">Customer-first approach</span></li>
-        <li><svg class="ic"><use href="#i-check"/></svg><span data-i18n="about.v3">Quality at affordable prices</span></li>
-      </ul>
     </div>
-    <figure class="about-photo">
-      <img data-proj="house-exterior-2" src="assets/projects/house-exterior-2.webp" srcset="assets/projects/house-exterior-2-sm.webp 520w, assets/projects/house-exterior-2.webp 1088w" sizes="(min-width:960px) 480px, 92vw" width="1088" height="911" alt="" loading="lazy">
-      <div class="about-badge" aria-hidden="true"><b data-count="15">15</b><span>YEARS</span></div>
-    </figure>
-  </div>
-</section>
-
-<section id="services" class="section alt">
-  <div class="container">
-    <h2 class="center" data-i18n="svc.title">Our Services</h2>
-    <p class="center sub" data-i18n="svc.sub"></p>
-    <div class="cards">
-      <article class="card"><div class="num">01</div><h3 data-i18n="svc.1.t"></h3><p data-i18n="svc.1.d"></p></article>
-      <article class="card"><div class="num">02</div><h3 data-i18n="svc.2.t"></h3><p data-i18n="svc.2.d"></p></article>
-      <article class="card"><div class="num">03</div><h3 data-i18n="svc.3.t"></h3><p data-i18n="svc.3.d"></p></article>
-      <article class="card"><div class="num">04</div><h3 data-i18n="svc.4.t"></h3><p data-i18n="svc.4.d"></p></article>
-    </div>
+    <ul class="facts">
+      <li><strong data-i18n="hl.1.t"></strong><span data-i18n="hl.1.d"></span></li>
+      <li><strong data-i18n="hl.2.t"></strong><span data-i18n="hl.2.d"></span></li>
+      <li><strong data-i18n="hl.3.t"></strong><span data-i18n="hl.3.d"></span></li>
+    </ul>
   </div>
 </section>
 
 <section id="projects" class="section">
   <div class="container">
-    <h2 class="center" data-i18n="projects.title">Our Completed Projects</h2>
-    <p class="center sub" data-i18n="projects.sub"></p>
+    <div class="head"><h2 data-i18n="projects.title"></h2><p class="sub" data-i18n="projects.sub"></p></div>
     <div class="gallery" id="gallery"></div>
     <p class="g-count" id="gCount" aria-hidden="true"></p>
   </div>
 </section>
 
-<section id="properties" class="section alt">
+<!-- Appears by itself once data/properties.js has a listing without sample:true -->
+<section id="properties" class="section tint" data-listings hidden>
   <div class="container">
-    <h2 class="center" data-i18n="prop.title">Featured Properties</h2>
-    <p class="center sub" data-i18n="prop.sub"></p>
+    <div class="head"><h2 data-i18n="prop.title"></h2></div>
     <div class="filters" id="filters" role="group">
-      <button class="chip active" data-filter="all" data-i18n="f.all">All</button>
-      <button class="chip" data-filter="plot" data-i18n="f.plot">Plots</button>
-      <button class="chip" data-filter="villa" data-i18n="f.villa">Villas</button>
-      <button class="chip" data-filter="house" data-i18n="f.house">Houses</button>
+      <button type="button" class="chip active" data-filter="all" data-i18n="f.all"></button>
+      <button type="button" class="chip" data-filter="plot" data-i18n="f.plot"></button>
+      <button type="button" class="chip" data-filter="villa" data-i18n="f.villa"></button>
+      <button type="button" class="chip" data-filter="house" data-i18n="f.house"></button>
     </div>
     <div class="props" id="props"></div>
   </div>
 </section>
 
+<section id="services" class="section tint">
+  <div class="container beside">
+    <div><h2 data-i18n="svc.title"></h2><p class="sub" data-i18n="svc.sub"></p></div>
+    <div class="rows">
+      <article class="row"><h3 data-i18n="svc.1.t"></h3><p data-i18n="svc.1.d"></p>
+        <a class="ask" data-wa="svc.1.wa"><svg class="ic"><use href="#i-wa"/></svg><span data-i18n="svc.1.ask"></span></a></article>
+      <article class="row"><h3 data-i18n="svc.2.t"></h3><p data-i18n="svc.2.d"></p>
+        <a class="ask" data-wa="svc.2.wa"><svg class="ic"><use href="#i-wa"/></svg><span data-i18n="svc.2.ask"></span></a></article>
+      <article class="row"><h3 data-i18n="svc.3.t"></h3><p data-i18n="svc.3.d"></p>
+        <a class="ask" data-wa="svc.3.wa"><svg class="ic"><use href="#i-wa"/></svg><span data-i18n="svc.3.ask"></span></a></article>
+    </div>
+  </div>
+</section>
+
 <section id="process" class="section">
   <div class="container">
-    <h2 class="center" data-i18n="steps.title">How it works</h2>
-    <p class="center sub" data-i18n="steps.sub"></p>
+    <div class="head"><h2 data-i18n="steps.title"></h2></div>
     <div class="path" id="path">
     <span class="path-line" aria-hidden="true"><i></i></span>
     <ol class="steps">
@@ -173,135 +150,108 @@
   </div>
 </section>
 
-<section id="loans" class="loan">
-  <div class="container loan-inner">
+<section id="loans" class="section loan">
+  <div class="container beside">
     <div>
-      <h2 data-i18n="loan.title">Home loan assistance up to 80%</h2>
-      <p data-i18n="loan.p"></p>
+      <h2 data-i18n="loan.title"></h2>
+      <p class="sub" data-i18n="loan.p"></p>
       <p class="note" data-i18n="loan.note"></p>
     </div>
-    <a class="btn btn-light" data-wa="wa.loan"><svg class="ic"><use href="#i-wa"/></svg><span data-i18n="loan.cta">Ask about home loans</span></a>
-  </div>
-</section>
-
-<section id="emi" class="section">
-  <div class="container">
-    <h2 class="center" data-i18n="emi.title">Home loan EMI calculator</h2>
-    <p class="center sub" data-i18n="emi.sub"></p>
-    <div class="tool">
-      <form id="emiForm" class="tool-fields" novalidate>
-        <label><span data-i18n="emi.price">Property price (₹)</span><input id="emiPrice" type="number" inputmode="numeric" min="100000" step="50000" value="3000000"></label>
+    <div class="calc" id="emi">
+      <form id="emiForm" class="fields" novalidate>
+        <label><span data-i18n="emi.price">Property price (₹)</span><input id="emiPrice" type="number" inputmode="numeric" min="100000" step="50000" value="3000000" aria-describedby="emiHint"><span class="hint" id="emiHint"></span></label>
         <label><span data-i18n="emi.down">Down payment (%)</span><input id="emiDown" type="number" inputmode="numeric" min="20" max="90" step="1" value="20"></label>
         <label><span data-i18n="emi.rate">Interest rate (% a year)</span><input id="emiRate" type="number" inputmode="decimal" min="0" max="20" step="0.05" value="8.5"></label>
         <label><span data-i18n="emi.years">Loan period (years)</span><input id="emiYears" type="number" inputmode="numeric" min="1" max="30" step="1" value="20"></label>
       </form>
-      <div class="tool-result" aria-live="polite">
-        <span data-i18n="emi.monthly">Estimated monthly EMI</span>
+      <div class="result" aria-live="polite">
+        <span data-i18n="emi.monthly"></span>
         <strong id="emiOut">—</strong>
-        <dl><dt data-i18n="emi.loan">Loan amount</dt><dd id="emiLoan">—</dd><dt data-i18n="emi.interest">Total interest</dt><dd id="emiInterest">—</dd></dl>
-        <a class="btn btn-wa btn-block" id="emiWa" target="_blank" rel="noopener" href="#"><svg class="ic"><use href="#i-wa"/></svg><span data-i18n="emi.cta">Ask about this loan</span></a>
+        <dl><dt data-i18n="emi.loan"></dt><dd id="emiLoan">—</dd><dt data-i18n="emi.interest"></dt><dd id="emiInterest">—</dd></dl>
+        <a class="btn btn-wa btn-block" id="emiWa" target="_blank" rel="noopener" href="#"><svg class="ic"><use href="#i-wa"/></svg><span data-i18n="emi.cta"></span></a>
         <p class="note" data-i18n="emi.note"></p>
       </div>
     </div>
   </div>
 </section>
 
-<section class="section alt">
+<section id="about" class="section about">
+  <div class="container beside">
+    <img data-proj="living-hall-2" src="assets/projects/living-hall-2.webp" srcset="assets/projects/living-hall-2-sm.webp 520w, assets/projects/living-hall-2.webp 1155w" sizes="(min-width:900px) 560px, 92vw" width="1155" height="864" alt="" loading="lazy">
+    <div><h2 data-i18n="about.title"></h2><p data-i18n="about.p1"></p><p data-i18n="about.p2"></p></div>
+  </div>
+</section>
+
+<!-- Real customer reviews only. Put them in js/i18n.js (rev.1 to rev.3), then set showReviews to true in js/config.js -->
+<section id="reviews" class="section tint" hidden>
   <div class="container">
-    <h2 class="center" data-i18n="why.title">Why Choose Us</h2>
-    <div class="cards">
-      <article class="card plain"><svg class="ic big"><use href="#i-check"/></svg><h3 data-i18n="why.1.t"></h3><p data-i18n="why.1.d"></p></article>
-      <article class="card plain"><svg class="ic big"><use href="#i-check"/></svg><h3 data-i18n="why.2.t"></h3><p data-i18n="why.2.d"></p></article>
-      <article class="card plain"><svg class="ic big"><use href="#i-check"/></svg><h3 data-i18n="why.3.t"></h3><p data-i18n="why.3.d"></p></article>
-      <article class="card plain"><svg class="ic big"><use href="#i-check"/></svg><h3 data-i18n="why.4.t"></h3><p data-i18n="why.4.d"></p></article>
+    <div class="head"><h2 data-i18n="rev.title"></h2></div>
+    <div class="quotes">
+      <blockquote><p data-i18n="rev.1"></p><cite data-i18n="rev.1n"></cite></blockquote>
+      <blockquote><p data-i18n="rev.2"></p><cite data-i18n="rev.2n"></cite></blockquote>
+      <blockquote><p data-i18n="rev.3"></p><cite data-i18n="rev.3n"></cite></blockquote>
     </div>
   </div>
 </section>
 
-<section id="reviews" class="section alt">
-  <div class="container">
-    <h2 class="center" data-i18n="rev.title">What Our Customers Say</h2>
-    <p class="center sub" data-i18n="rev.note"></p>
-    <div class="cards three">
-      <blockquote class="quote"><p data-i18n="rev.1"></p><cite data-i18n="rev.1n"></cite></blockquote>
-      <blockquote class="quote"><p data-i18n="rev.2"></p><cite data-i18n="rev.2n"></cite></blockquote>
-      <blockquote class="quote"><p data-i18n="rev.3"></p><cite data-i18n="rev.3n"></cite></blockquote>
-    </div>
-  </div>
-</section>
-
-<section id="faq" class="section alt">
-  <div class="container narrow">
-    <h2 class="center" data-i18n="faq.title">Common questions</h2>
+<section id="faq" class="section tint">
+  <div class="container beside">
+    <h2 data-i18n="faq.title"></h2>
     <div class="faq">
-      <details><summary data-i18n="faq.1.q"></summary><p data-i18n="faq.1.a"></p></details>
-      <details><summary data-i18n="faq.2.q"></summary><p data-i18n="faq.2.a"></p></details>
       <details><summary data-i18n="faq.3.q"></summary><p data-i18n="faq.3.a"></p></details>
       <details><summary data-i18n="faq.4.q"></summary><p data-i18n="faq.4.a"></p></details>
       <details><summary data-i18n="faq.5.q"></summary><p data-i18n="faq.5.a"></p></details>
-      <details><summary data-i18n="faq.6.q"></summary><p data-i18n="faq.6.a"></p></details>
+      <details><summary data-i18n="faq.2.q"></summary><p data-i18n="faq.2.a"></p></details>
     </div>
   </div>
 </section>
 
-<section id="finder" class="section">
-  <div class="container narrow">
-    <h2 class="center" data-i18n="find.title">Tell us what you need</h2>
-    <p class="center sub" data-i18n="find.sub"></p>
-    <div class="tool single">
-      <fieldset class="picks"><legend data-i18n="find.type">I am looking for</legend>
+<section id="contact" class="section">
+  <div class="container beside">
+    <div>
+      <h2 data-i18n="find.title"></h2>
+      <p class="sub" data-i18n="find.sub"></p>
+      <dl class="contact-list">
+        <div><dt data-i18n="contact.phone"></dt><dd><a id="cPhone" href="#"></a></dd></div>
+        <div><dt data-i18n="contact.email"></dt><dd><a id="cEmail" href="#"></a></dd></div>
+        <div><dt data-i18n="contact.addr"></dt><dd id="cAddr"></dd></div>
+        <div id="cHoursRow"><dt data-i18n="contact.hours"></dt><dd id="cHours"></dd></div>
+      </dl>
+    </div>
+    <div class="form" id="finder"><div class="fields">
+      <div class="wide"><fieldset class="picks"><legend data-i18n="find.type">I am looking for</legend>
         <label><input type="radio" name="need" value="plot" checked><span data-i18n="find.plot">A plot</span></label>
         <label><input type="radio" name="need" value="house"><span data-i18n="find.house">A house or villa</span></label>
         <label><input type="radio" name="need" value="build"><span data-i18n="find.build">Construction</span></label>
         <label><input type="radio" name="need" value="sell"><span data-i18n="find.sell">To sell a property</span></label>
-      </fieldset>
-      <div class="tool-fields">
-        <label><span data-i18n="find.area">Preferred area</span><input id="findArea" type="text" maxlength="60" autocomplete="off"></label>
-        <label><span data-i18n="find.budget">Budget</span><select id="findBudget">
+      </fieldset></div>
+      <label><span data-i18n="find.area"></span><input id="findArea" type="text" maxlength="60" autocomplete="off"></label>
+      <label><span data-i18n="find.budget"></span><select id="findBudget">
           <option value="b0" data-i18n="find.b0">Not sure yet</option>
           <option value="b1" data-i18n="find.b1">Below ₹25 lakhs</option>
           <option value="b2" data-i18n="find.b2">₹25 – 50 lakhs</option>
           <option value="b3" data-i18n="find.b3">₹50 lakhs – 1 crore</option>
           <option value="b4" data-i18n="find.b4">Above ₹1 crore</option>
         </select></label>
-      </div>
-      <a class="btn btn-wa btn-block" id="findWa" target="_blank" rel="noopener" href="#"><svg class="ic"><use href="#i-wa"/></svg><span data-i18n="find.cta">Send on WhatsApp</span></a>
-    </div>
-  </div>
-</section>
-
-<section id="contact" class="section alt">
-  <div class="container split">
-    <div>
-      <h2 data-i18n="contact.title">Let’s talk about your property</h2>
-      <p data-i18n="contact.sub"></p>
-      <div class="contact-cta">
-        <a class="btn btn-wa" data-wa="wa.general"><svg class="ic"><use href="#i-wa"/></svg><span data-i18n="cta.enquire">Enquire on WhatsApp</span></a>
-        <a class="btn btn-ghost" id="cCall" href="#"><span data-i18n="cta.call">Call Us</span></a>
-      </div>
-      <p class="area"><svg class="ic"><use href="#i-pin"/></svg><span data-i18n="contact.area"></span></p>
-    </div>
-    <dl class="contact-list">
-      <dt data-i18n="contact.phone">Phone</dt><dd><a id="cPhone" href="#"></a></dd>
-      <dt data-i18n="contact.email">Email</dt><dd><a id="cEmail" href="#"></a></dd>
-      <dt data-i18n="contact.addr">Office</dt><dd id="cAddr"></dd>
-      <dt data-i18n="contact.hours">Hours</dt><dd id="cHours"></dd>
-    </dl>
+      <a class="btn btn-wa btn-block wide" id="findWa" target="_blank" rel="noopener" href="#"><svg class="ic"><use href="#i-wa"/></svg><span data-i18n="find.cta"></span></a>
+    </div></div>
   </div>
 </section>
 </main>
 
 <footer class="footer">
-  <div class="container">
-    <p><strong>Vasantham Constructions</strong> · <span data-i18n="footer.tag"></span></p>
-    <p class="areas" data-i18n="footer.areas"></p>
-    <p>© <span id="yr"></span> Vasantham Constructions. <span data-i18n="footer.rights"></span></p>
+  <div class="container footer-in">
+    <div><strong>Vasantham Constructions</strong><p data-i18n="footer.areas"></p></div>
+    <nav aria-label="Footer">
+      <a href="#projects" data-i18n="nav.projects"></a><a href="#services" data-i18n="nav.services"></a><a href="#loans" data-i18n="nav.loans"></a><a href="#contact" data-i18n="nav.contact"></a>
+    </nav>
+    <p class="legal">© <span id="yr"></span> Vasantham Constructions. <span data-i18n="footer.rights"></span></p>
   </div>
 </footer>
 
 <a class="wa-float" data-wa="wa.general" aria-label="WhatsApp"><svg class="ic"><use href="#i-wa"/></svg></a>
 <div class="mobile-bar">
-  <a class="btn btn-ghost-dark" id="mCall"><span data-i18n="cta.call">Call Us</span></a>
+  <a class="btn btn-line" id="mCall"><span data-i18n="cta.call">Call Us</span></a>
   <a class="btn btn-wa" data-wa="wa.general"><svg class="ic"><use href="#i-wa"/></svg><span data-i18n="cta.enquireShort">Enquire</span></a>
 </div>
 

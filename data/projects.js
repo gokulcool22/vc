@@ -1,11 +1,11 @@
 // Completed project photos (real work). Add new entries here; files live in assets/projects/.
 window.PROJECTS = [
-  { id: "house-exterior-1", src: "assets/projects/house-exterior-1.webp", thumb: "assets/projects/house-exterior-1-sm.webp", w: 1009, h: 992, tw: 520, th: 511,
-    name: { en: "Independent house", ta: "தனி வீடு" },
-    alt: { en: "Independent house with a modern front elevation in navy and brown", ta: "நீலம் மற்றும் பழுப்பு நிறத்தில் நவீன முகப்புடன் கூடிய தனி வீடு" } },
   { id: "house-exterior-2", src: "assets/projects/house-exterior-2.webp", thumb: "assets/projects/house-exterior-2-sm.webp", w: 1088, h: 911, tw: 520, th: 435,
     name: { en: "Independent house", ta: "தனி வீடு" },
     alt: { en: "Single-storey independent house with a steel gate", ta: "எஃகு கேட்டுடன் கூடிய ஒற்றை மாடி தனி வீடு" } },
+  { id: "house-exterior-1", src: "assets/projects/house-exterior-1.webp", thumb: "assets/projects/house-exterior-1-sm.webp", w: 1009, h: 992, tw: 520, th: 511,
+    name: { en: "Independent house", ta: "தனி வீடு" },
+    alt: { en: "Independent house with a modern front elevation in navy and brown", ta: "நீலம் மற்றும் பழுப்பு நிறத்தில் நவீன முகப்புடன் கூடிய தனி வீடு" } },
   { id: "living-hall-1", src: "assets/projects/living-hall-1.webp", thumb: "assets/projects/living-hall-1-sm.webp", w: 861, h: 1152, tw: 520, th: 696,
     name: { en: "Living hall", ta: "வரவேற்பறை" },
     alt: { en: "Living hall with polished floor, false ceiling and arch", ta: "பளபளப்பான தரை, அலங்கார மேற்கூரை மற்றும் வளைவுடன் கூடிய வரவேற்பறை" } },

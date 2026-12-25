@@ -1,5 +1,5 @@
 (function () {
-  var S = window.SITE, T = window.I18N, P = window.PROPERTIES || [], PR = window.PROJECTS || [];
+  var S = window.SITE, T = window.I18N, P = (window.PROPERTIES || []).filter(function (p) { return !p.sample; }), PR = window.PROJECTS || [];
   var lang = localStorage.getItem("lang") || "en";
   var filter = "all";
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -36,7 +36,6 @@
         "<p>" + esc(p.desc[lang]) + "</p>" +
         '<a class="btn btn-wa btn-block" target="_blank" rel="noopener" href="' + wa(msg) + '"><svg class="ic"><use href="#i-wa"/></svg>' + esc(t("prop.enquire")) + "</a></div></article>";
     }).join("");
-    reveal(".prop");
   }
 
   function apply() {
@@ -48,9 +47,11 @@
     });
     $("#langBtn").textContent = lang === "en" ? "தமிழ்" : "English";
     $("#cPhone").textContent = S.phoneDisplay; $("#cPhone").href = "tel:" + S.phone;
-    $("#mCall").href = "tel:" + S.phone; $("#cCall").href = "tel:" + S.phone;
+    $("#mCall").href = "tel:" + S.phone;
     $("#cEmail").textContent = S.email; $("#cEmail").href = "mailto:" + S.email;
-    $("#cAddr").textContent = S.address[lang]; $("#cHours").textContent = S.hours[lang];
+    $("#cAddr").textContent = S.address[lang]; $("#cHoursRow").hidden = !S.hours; if (S.hours) $("#cHours").textContent = S.hours[lang];
+    $("#reviews").hidden = !S.showReviews;
+    $$("[data-listings]").forEach(function (el) { el.hidden = !P.length; });
     $("#yr").textContent = new Date().getFullYear();
     $$("[data-proj]").forEach(function (im) {
       var p = PR.filter(function (x) { return x.id === im.getAttribute("data-proj"); })[0];
@@ -66,33 +67,6 @@
 
   /* ---- motion ---- */
   var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var io = (!reduce && "IntersectionObserver" in window) ? new IntersectionObserver(function (entries) {
-    entries.forEach(function (en) {
-      if (!en.isIntersecting) return;
-      en.target.classList.add("in"); io.unobserve(en.target);
-      var n = en.target.querySelector("[data-count]"); if (n) countUp(n);
-    });
-  }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" }) : null;
-
-  function countUp(el) {
-    var end = parseInt(el.getAttribute("data-count"), 10), t0 = null;
-    function step(ts) {
-      t0 = t0 || ts; var k = Math.min((ts - t0) / 1300, 1);
-      el.textContent = Math.round(end * (1 - Math.pow(1 - k, 3)));
-      if (k < 1) requestAnimationFrame(step);
-    }
-    el.textContent = "0"; requestAnimationFrame(step);
-  }
-
-  function reveal(sel) {
-    if (!io) return;
-    $$(sel).forEach(function (el, i) {
-      if (el.classList.contains("reveal")) return;
-      el.classList.add("reveal");
-      el.style.setProperty("--d", (i % 4) * 0.09 + "s");
-      io.observe(el);
-    });
-  }
   var header = $(".site-header");
   window.addEventListener("scroll", function () { header.classList.toggle("scrolled", window.scrollY > 24); }, { passive: true });
 
@@ -134,10 +108,9 @@
     var g = $("#gallery"); if (!g) return;
     g.innerHTML = PR.map(function (p, i) {
       return '<button type="button" class="g-item" data-i="' + i + '" aria-label="' + esc(p.alt[lang]) + '">' +
-        '<img loading="lazy" src="' + p.thumb + '" srcset="' + p.thumb + " " + p.tw + "w, " + p.src + " " + p.w + 'w" sizes="(min-width:1100px) 270px, (min-width:640px) 32vw, 82vw" width="' + p.tw + '" height="' + p.th + '" alt="' + esc(p.alt[lang]) + '">' +
+        '<img loading="lazy" src="' + p.thumb + '" srcset="' + p.thumb + " " + p.tw + "w, " + p.src + " " + p.w + 'w" sizes="(min-width:1000px) 590px, (min-width:640px) 48vw, 82vw" width="' + p.tw + '" height="' + p.th + '" alt="' + esc(p.alt[lang]) + '">' +
         '<span class="g-name" aria-hidden="true">' + esc(p.name[lang]) + "</span></button>";
     }).join("");
-    reveal(".g-item");
     markSlide();
   }
   /* phones: the gallery is a swipe row; highlight the photo nearest the centre */
@@ -185,7 +158,7 @@
     lbIdx = (i + PR.length) % PR.length;
     var p = PR[lbIdx], img = $("img", lb);
     img.width = p.w; img.height = p.h; img.src = p.src; img.alt = p.alt[lang];
-    $("figcaption", lb).textContent = p.alt[lang] + "  ·  " + (lbIdx + 1) + " / " + PR.length;
+    $("figcaption", lb).textContent = p.alt[lang] + " (" + (lbIdx + 1) + " / " + PR.length + ")";
     var n = new Image(); n.src = PR[(lbIdx + 1) % PR.length].src;
   }
   function openLb(i, opener) {
@@ -209,10 +182,12 @@
   /* wider screens: the photo grows out of its place in the gallery and back */
   function canZoom() { return !reduce && window.innerWidth >= 640 && !!Element.prototype.animate; }
   function zoom(img, r, back) {
-    var b = img.getBoundingClientRect();
-    var small = "translate(" + (r.left + r.width / 2 - b.left - b.width / 2) + "px," + (r.top + r.height / 2 - b.top - b.height / 2) + "px) scale(" + r.width / b.width + "," + r.height / b.height + ")";
-    return img.animate(back ? [{ transform: "none" }, { transform: small }] : [{ transform: small }, { transform: "none" }],
-      { duration: back ? 320 : 460, easing: "cubic-bezier(.2,.8,.2,1)", fill: back ? "forwards" : "none" });
+    var b = img.getBoundingClientRect(), s = Math.max(r.width / b.width, r.height / b.height);
+    /* thumbnails are cropped, so scale evenly and open the crop as it grows */
+    var cx = Math.max(0, (b.width - r.width / s) / 2), cy = Math.max(0, (b.height - r.height / s) / 2);
+    var small = { transform: "translate(" + (r.left + r.width / 2 - b.left - b.width / 2) + "px," + (r.top + r.height / 2 - b.top - b.height / 2) + "px) scale(" + s + ")", clipPath: "inset(" + cy + "px " + cx + "px)" };
+    var full = { transform: "none", clipPath: "inset(0px 0px)" };
+    return img.animate(back ? [full, small] : [small, full], { duration: back ? 320 : 460, easing: "cubic-bezier(.2,.8,.2,1)", fill: back ? "forwards" : "none" });
   }
   function closeLb() {
     if (!lb || lb.hidden) return;
@@ -251,6 +226,7 @@
     var price = +$("#emiPrice").value, down = +$("#emiDown").value, rate = +$("#emiRate").value, years = +$("#emiYears").value;
     var ok = price > 0 && down >= 20 && down <= 90 && rate >= 0 && rate <= 20 && years >= 1 && years <= 30;
     var msg = t("emi.msg");
+    $("#emiHint").textContent = price > 0 ? rupees(price) : "";
     if (ok) {
       var loan = price * (1 - down / 100), r = rate / 1200, n = Math.round(years * 12);
       var emi = r ? loan * r * Math.pow(1 + r, n) / (Math.pow(1 + r, n) - 1) : loan / n;
@@ -261,7 +237,7 @@
     } else {
       $("#emiOut").textContent = "—"; $("#emiLoan").textContent = "—"; $("#emiInterest").textContent = "—";
     }
-    $(".tool-result .note").textContent = t(ok ? "emi.note" : "emi.invalid");
+    $(".result .note").textContent = t(ok ? "emi.note" : "emi.invalid");
     $("#emiWa").href = wa(msg);
   }
   function updateFinder() {
@@ -295,5 +271,4 @@
   document.addEventListener("click", function (e) { if (!e.target.closest(".nav")) closeMenu(); });
 
   apply();
-  reveal(".section h2,.section .sub,.split>*,.card,.quote,.steps li,.filters,.loan-inner>*,.loan h2,.tool,.faq details");
 })();
