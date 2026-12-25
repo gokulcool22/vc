@@ -57,6 +57,7 @@
       if (p) im.alt = p.alt[lang];
     });
     renderProps();
+    $(".ribbon-x").setAttribute("aria-label", t("fest.close"));
     updateEmi();
     updateFinder();
     if (typeof renderGallery === "function") renderGallery();
@@ -121,6 +122,12 @@
     window.addEventListener("resize", queue);
     draw();
   })();
+
+  /* ---- festive ribbon ---- */
+  $(".ribbon-x").addEventListener("click", function () {
+    document.documentElement.classList.add("no-ribbon");
+    try { localStorage.setItem("festiveClosed", window.FESTIVE); } catch (e) {}
+  });
 
   /* ---- project gallery + lightbox ---- */
   function renderGallery() {

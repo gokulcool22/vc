@@ -369,3 +369,42 @@ a:focus-visible,.btn:focus-visible,.chip:focus-visible,.lang:focus-visible,.burg
   .path .step-n{left:0;top:-67px}
   .path-home{position:absolute;right:0;top:-4px;margin:0}
 }
+
+@media(max-width:959px){.hero-photo img{aspect-ratio:1009/900}}
+/* ===== festive season (html.festive is set by date in index.html) ===== */
+.ribbon,.lights,.star{display:none}
+.festive:not(.no-ribbon) .ribbon{display:flex;align-items:center;justify-content:center;gap:6px 16px;position:relative;z-index:60;padding:4px 54px 4px 16px;min-height:48px;background:#7d1f2b;color:#fff4e2;border-bottom:1px solid var(--gold)}
+.ribbon p{margin:0;font-size:.95rem;font-weight:500;line-height:1.4}
+.ribbon-wa{display:inline-flex;align-items:center;gap:6px;min-height:40px;color:#ffe2b4;font-weight:600;font-size:.95rem;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}
+.ribbon-wa .ic{width:18px;height:18px}
+.ribbon-x{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;background:none;color:inherit;font-size:1.6rem;line-height:1;cursor:pointer;border-radius:50%}
+.ribbon-x:focus-visible,.ribbon-wa:focus-visible{outline:3px solid var(--gold-l);outline-offset:-3px}
+@media(max-width:639px){.festive .ribbon{justify-content:space-between}.ribbon p{font-size:.85rem}.ribbon-wa{min-width:40px;justify-content:center}.ribbon-wa span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.ribbon-wa .ic{width:22px;height:22px}}
+
+/* evening tint so the lights read against a daytime photo */
+.festive .hero-photo::after{content:"";position:absolute;inset:6px;border-radius:11px;pointer-events:none;background:linear-gradient(rgba(13,25,60,.62),rgba(13,25,60,.3) 70%,rgba(13,25,60,.45))}
+.festive .lights{display:block;position:absolute;z-index:1;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);border-radius:11px;pointer-events:none}
+@media(min-width:960px){.festive .hero-photo::after{inset:8px}.festive .lights{inset:8px;width:calc(100% - 16px);height:calc(100% - 16px)}}
+.wire{fill:none;stroke:#1c2a22;stroke-width:3}
+.bulb.g{fill:#ffd98a}.bulb.r{fill:#ff7a5c}.bulb.e{fill:#7fe0a0}
+.halo{opacity:.4;filter:blur(7px)}
+.festive .bp.hero-photo::after,.bp .bulb,.bp .wire{opacity:0}
+.festive .bp.go.hero-photo::after{animation:fadeOnly 1.2s 2.5s ease-in-out forwards}
+.bp.go .wire{animation:fadeOnly .6s 2.6s forwards}
+.bp.go .bulb{animation:fadeOnly .35s calc(3s + var(--i)*.07s) forwards}
+.bp.go .halo{animation:twinkle 2.8s calc(4.8s + var(--i)*.37s) ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.4}50%{opacity:.95}}
+
+.festive .star{display:block;position:absolute;z-index:1;top:0;right:16px;width:64px;transform-origin:50% 0;pointer-events:none;animation:sway 6s ease-in-out infinite}
+.star i{display:block;width:1px;height:26px;margin:0 auto -4px;background:var(--gold)}
+.star svg{display:block;width:100%;overflow:visible;filter:drop-shadow(0 0 14px rgba(255,190,96,.65))}
+.star .f0{fill:#ffd382}.star .f1{fill:#e8923f}.star .hub{fill:#fff3d6}
+.star .tassel{fill:none;stroke:#e8923f;stroke-width:2.5;stroke-linecap:round}
+@keyframes sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+@media(min-width:960px){.festive .star{width:104px;right:calc(max(20px,(100% - 1140px)/2) + clamp(300px,30vw,400px) + 34px)}.star i{height:54px}}
+@media(prefers-reduced-motion:reduce){.festive .star{animation:none}}
+/* smaller star where the headline needs the room */
+@media(min-width:960px) and (max-width:1199px){.festive .star{width:68px}.star i{height:20px}}
+@media(max-width:639px){html[lang=ta].festive .star{width:44px;right:10px}html[lang=ta] .star i{height:4px}html[lang=ta] .star .tassel{display:none}}
+@media(max-width:359px){.festive .star{width:40px;right:8px}.star i{height:0}.star .tassel{display:none}.festive .ribbon p{font-size:.78rem}}
+.brand img{object-fit:contain}

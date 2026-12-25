@@ -84,6 +84,11 @@ window.I18N = {
     "find.b4":"Above ₹1 crore",
     "find.cta":"Send on WhatsApp",
     "find.msg":"Hello Vasantham Constructions, I am looking for",
+    "fest.christmas":"Merry Christmas and a Happy New Year from Vasantham!",
+    "fest.newyear":"Happy New Year 2027 from Vasantham!",
+    "fest.cta":"Say hello",
+    "fest.close":"Close greeting",
+    "fest.wa":"Season’s greetings! I would like to know more about your plots and homes.",
     "wa.general":"Hello Vasantham Constructions, I would like to know more about your properties and services.",
     "wa.property":"Hello Vasantham Constructions, I am interested in: ",
     "wa.loan":"Hello Vasantham Constructions, I would like to know about home loan assistance."
@@ -172,6 +177,11 @@ window.I18N = {
     "find.b4":"₹1 கோடிக்கு மேல்",
     "find.cta":"வாட்ஸ்அப்பில் அனுப்ப",
     "find.msg":"வணக்கம் வசந்தம் கன்ஸ்ட்ரக்ஷன்ஸ், நான் தேடுவது",
+    "fest.christmas":"வசந்தம் சார்பில் கிறிஸ்துமஸ் மற்றும் புத்தாண்டு நல்வாழ்த்துகள்!",
+    "fest.newyear":"வசந்தம் சார்பில் 2027 புத்தாண்டு நல்வாழ்த்துகள்!",
+    "fest.cta":"வணக்கம் சொல்ல",
+    "fest.close":"வாழ்த்தை மூடு",
+    "fest.wa":"பண்டிகை நல்வாழ்த்துகள்! உங்கள் மனைகள் மற்றும் வீடுகள் பற்றி அறிய விரும்புகிறேன்.",
     "wa.general":"வணக்கம் வசந்தம் கன்ஸ்ட்ரக்ஷன்ஸ், உங்கள் சொத்துகள் மற்றும் சேவைகள் பற்றி தெரிந்துகொள்ள விரும்புகிறேன்.",
     "wa.property":"வணக்கம் வசந்தம் கன்ஸ்ட்ரக்ஷன்ஸ், இந்தச் சொத்தில் ஆர்வமாக உள்ளேன்: ",
     "wa.loan":"வணக்கம் வசந்தம் கன்ஸ்ட்ரக்ஷன்ஸ், வீட்டுக் கடன் உதவி பற்றி தெரிந்துகொள்ள விரும்புகிறேன்."
