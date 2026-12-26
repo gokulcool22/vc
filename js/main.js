@@ -41,6 +41,8 @@
   function apply() {
     document.documentElement.lang = lang;
     $$("[data-i18n]").forEach(function (el) { el.textContent = t(el.getAttribute("data-i18n")); });
+    /* one mask per headline line, so each line can rise into place on the first visit */
+    $(".hero h1").innerHTML = t("hero.title").split("\n").map(function (s) { return '<span class="ln"><span>' + esc(s) + "</span></span>"; }).join(" ");
     $$("[data-wa]").forEach(function (el) {
       el.href = wa(t(el.getAttribute("data-wa")));
       el.target = "_blank"; el.rel = "noopener";
@@ -70,6 +72,48 @@
   var header = $(".site-header");
   window.addEventListener("scroll", function () { header.classList.toggle("scrolled", window.scrollY > 24); }, { passive: true });
 
+
+  /* Runs once when the element first comes into view. Without support, or with reduced motion, content is simply there. */
+  function once(el, amount, clearAfter) {
+    if (reduce || !("IntersectionObserver" in window)) return;
+    if (el.getBoundingClientRect().top < window.innerHeight * 0.6) return;
+    el.classList.add("veil");
+    var o = new IntersectionObserver(function (e) {
+      if (!e[0].isIntersecting) return;
+      o.disconnect(); el.classList.add("open"); el.classList.remove("veil");
+      setTimeout(function () { el.classList.remove("open"); }, clearAfter);
+    }, { rootMargin: "0px 0px -" + amount + "% 0px" });
+    o.observe(el);
+  }
+  once($("#gallery"), 18, 2600);
+  once($(".rows"), 18, 2600);
+
+  /* questions open and close smoothly; a second tap reverses from where it is */
+  if (!reduce && Element.prototype.animate) $$(".faq details").forEach(function (d) {
+    var s = $("summary", d), run = null, opening = false;
+    s.addEventListener("click", function (e) {
+      e.preventDefault();
+      var from = d.offsetHeight;
+      opening = run ? !opening : !d.open;
+      if (run) run.cancel();
+      d.open = true; d.classList.toggle("shut", !opening);
+      var to = opening ? d.offsetHeight : s.offsetHeight + 1;
+      d.style.overflow = "hidden";
+      run = d.animate({ height: [from + "px", to + "px"] }, { duration: 280, easing: "cubic-bezier(.2,.7,.2,1)" });
+      run.onfinish = function () { run = null; d.open = opening; d.classList.remove("shut"); d.style.overflow = ""; };
+    });
+  });
+
+  /* desktop menu: mark the section being read */
+  if ("IntersectionObserver" in window) {
+    var spy = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        var a = $('#menu a[href="#' + e.target.id + '"]');
+        if (e.isIntersecting) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+      });
+    }, { rootMargin: "-45% 0px -54% 0px" });
+    $$("#menu a").forEach(function (a) { var s = $(a.getAttribute("href")); if (s) spy.observe(s); });
+  }
 
   /* ---- "How it works" path: a gold line drawn by scrolling ---- */
   (function () {
@@ -107,7 +151,7 @@
   function renderGallery() {
     var g = $("#gallery"); if (!g) return;
     g.innerHTML = PR.map(function (p, i) {
-      return '<button type="button" class="g-item" data-i="' + i + '" aria-label="' + esc(p.alt[lang]) + '">' +
+      return '<button type="button" class="g-item" style="--i:' + i + '" data-i="' + i + '" aria-label="' + esc(p.alt[lang]) + '">' +
         '<img loading="lazy" src="' + p.thumb + '" srcset="' + p.thumb + " " + p.tw + "w, " + p.src + " " + p.w + 'w" sizes="(min-width:1000px) 590px, (min-width:640px) 48vw, 82vw" width="' + p.tw + '" height="' + p.th + '" alt="' + esc(p.alt[lang]) + '">' +
         '<span class="g-name" aria-hidden="true">' + esc(p.name[lang]) + "</span></button>";
     }).join("");
@@ -138,14 +182,14 @@
       '<button type="button" class="lb-btn lb-next">&#8250;</button>';
     document.body.appendChild(lb);
     $(".lb-close", lb).addEventListener("click", closeLb);
-    $(".lb-prev", lb).addEventListener("click", function () { showLb(lbIdx - 1); });
-    $(".lb-next", lb).addEventListener("click", function () { showLb(lbIdx + 1); });
+    $(".lb-prev", lb).addEventListener("click", function () { step(-1); });
+    $(".lb-next", lb).addEventListener("click", function () { step(1); });
     lb.addEventListener("click", function (e) { if (e.target === lb || e.target.tagName === "FIGURE") closeLb(); });
     var x0 = null;
     lb.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
     lb.addEventListener("touchend", function (e) {
       if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null;
-      if (Math.abs(dx) > 50) showLb(lbIdx + (dx < 0 ? 1 : -1));
+      if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1);
     });
   }
   function labelLb() {
@@ -153,6 +197,11 @@
     $(".lb-prev", lb).setAttribute("aria-label", t("lb.prev"));
     $(".lb-next", lb).setAttribute("aria-label", t("lb.next"));
     lb.setAttribute("aria-label", t("projects.title"));
+  }
+  function step(d) {
+    showLb(lbIdx + d);
+    var img = $("img", lb);
+    if (!reduce && img.animate) img.animate([{ opacity: 0, transform: "translateX(" + d * 48 + "px)" }, { opacity: 1, transform: "none" }], { duration: 300, easing: "cubic-bezier(.2,.7,.2,1)" });
   }
   function showLb(i) {
     lbIdx = (i + PR.length) % PR.length;
@@ -212,8 +261,8 @@
   document.addEventListener("keydown", function (e) {
     if (!lb || lb.hidden || lb.classList.contains("closing")) return;
     if (e.key === "Escape") closeLb();
-    else if (e.key === "ArrowRight") showLb(lbIdx + 1);
-    else if (e.key === "ArrowLeft") showLb(lbIdx - 1);
+    else if (e.key === "ArrowRight") step(1);
+    else if (e.key === "ArrowLeft") step(-1);
     else if (e.key === "Tab") {
       var f = $$(".lb-btn", lb), first = f[0], last = f[f.length - 1];
       if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
@@ -222,6 +271,20 @@
   });
   /* ---- EMI calculator + requirement picker ---- */
   function rupees(n) { return "₹" + Math.round(n).toLocaleString("en-IN"); }
+  /* the payment rolls from the old figure to the new one; screen readers get only the final figure */
+  var emiNow = 0, emiRun = 0;
+  function rollEmi(to) {
+    var out = $("#emiOut"), from = emiNow, t0 = 0;
+    cancelAnimationFrame(emiRun); $("#emiSay").textContent = rupees(to);
+    if (reduce || !from || Math.round(from) === Math.round(to)) { emiNow = to; out.textContent = rupees(to); return; }
+    (function frame(now) {
+      if (now && !t0) t0 = now;
+      var p = now ? Math.min(1, (now - t0) / 450) : 0;
+      emiNow = from + (to - from) * (1 - Math.pow(1 - p, 3));
+      out.textContent = rupees(emiNow);
+      if (p < 1) emiRun = requestAnimationFrame(frame); else emiNow = to;
+    })(0);
+  }
   function updateEmi() {
     var price = +$("#emiPrice").value, down = +$("#emiDown").value, rate = +$("#emiRate").value, years = +$("#emiYears").value;
     var ok = price > 0 && down >= 20 && down <= 90 && rate >= 0 && rate <= 20 && years >= 1 && years <= 30;
@@ -230,11 +293,13 @@
     if (ok) {
       var loan = price * (1 - down / 100), r = rate / 1200, n = Math.round(years * 12);
       var emi = r ? loan * r * Math.pow(1 + r, n) / (Math.pow(1 + r, n) - 1) : loan / n;
-      $("#emiOut").textContent = rupees(emi);
+      rollEmi(emi);
+      $("#emiShare").style.setProperty("--s", (loan / (emi * n)).toFixed(4));
       $("#emiLoan").textContent = rupees(loan);
       $("#emiInterest").textContent = rupees(emi * n - loan);
       msg += "\n" + t("emi.price") + ": " + rupees(price) + "\n" + t("emi.loan") + ": " + rupees(loan) + "\n" + t("emi.years") + ": " + years;
     } else {
+      cancelAnimationFrame(emiRun); emiNow = 0; $("#emiSay").textContent = "";
       $("#emiOut").textContent = "—"; $("#emiLoan").textContent = "—"; $("#emiInterest").textContent = "—";
     }
     $(".result .note").textContent = t(ok ? "emi.note" : "emi.invalid");

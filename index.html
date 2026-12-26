@@ -48,6 +48,7 @@
 </div>
 <script>if (window.FESTIVE) document.querySelector("#ribbon p").setAttribute("data-i18n", "fest." + window.FESTIVE);</script>
 <header class="site-header" id="top">
+  <span class="progress" aria-hidden="true"></span>
   <div class="container nav">
     <a href="#top" class="brand" aria-label="Vasantham Constructions"><img src="assets/logo.png" alt="Vasantham Construction &amp; Builders" class="logo"></a>
     <nav id="menu" class="menu" aria-label="Main">
@@ -167,8 +168,9 @@
       </form>
       <div class="result" aria-live="polite">
         <span data-i18n="emi.monthly"></span>
-        <strong id="emiOut">—</strong>
-        <dl><dt data-i18n="emi.loan"></dt><dd id="emiLoan">—</dd><dt data-i18n="emi.interest"></dt><dd id="emiInterest">—</dd></dl>
+        <strong><span id="emiOut" aria-hidden="true">—</span><span class="sr" id="emiSay"></span></strong>
+        <div class="share" id="emiShare" aria-hidden="true"><i></i></div>
+        <dl><dt class="k1" data-i18n="emi.loan"></dt><dd id="emiLoan">—</dd><dt class="k2" data-i18n="emi.interest"></dt><dd id="emiInterest">—</dd></dl>
         <a class="btn btn-wa btn-block" id="emiWa" target="_blank" rel="noopener" href="#"><svg class="ic"><use href="#i-wa"/></svg><span data-i18n="emi.cta"></span></a>
         <p class="note" data-i18n="emi.note"></p>
       </div>
@@ -178,7 +180,7 @@
 
 <section id="about" class="section about">
   <div class="container beside">
-    <img data-proj="living-hall-2" src="assets/projects/living-hall-2.webp" srcset="assets/projects/living-hall-2-sm.webp 520w, assets/projects/living-hall-2.webp 1155w" sizes="(min-width:900px) 560px, 92vw" width="1155" height="864" alt="" loading="lazy">
+    <div class="pic"><img data-proj="living-hall-2" src="assets/projects/living-hall-2.webp" srcset="assets/projects/living-hall-2-sm.webp 520w, assets/projects/living-hall-2.webp 1155w" sizes="(min-width:900px) 560px, 92vw" width="1155" height="864" alt="" loading="lazy"></div>
     <div><h2 data-i18n="about.title"></h2><p data-i18n="about.p1"></p><p data-i18n="about.p2"></p></div>
   </div>
 </section>
