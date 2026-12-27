@@ -1,0 +1,32 @@
+---
+import { text, wa } from "../../lib/text.js";
+import { first, loan, rupees } from "../../lib/emi.js";
+const { lang } = Astro.props;
+const t = text(lang);
+const result = loan(first);
+---
+<section id="loans" class="section loan">
+  <div class="container beside">
+    <div>
+      <h2>{t("loan.title")}</h2>
+      <p class="sub">{t("loan.p")}</p>
+      <p class="note">{t("loan.note")}</p>
+    </div>
+    <div class="calc" id="emi">
+      <form id="emiForm" class="fields" novalidate>
+        <label><span>{t("emi.price")}</span><input id="emiPrice" type="number" inputmode="numeric" min="100000" step="50000" value={first.price} aria-describedby="emiHint"><span class="hint" id="emiHint">{rupees(first.price)}</span></label>
+        <label><span>{t("emi.down")}</span><input id="emiDown" type="number" inputmode="numeric" min="20" max="90" step="1" value={first.down}></label>
+        <label><span>{t("emi.rate")}</span><input id="emiRate" type="number" inputmode="decimal" min="0" max="20" step="0.05" value={first.rate}></label>
+        <label><span>{t("emi.years")}</span><input id="emiYears" type="number" inputmode="numeric" min="1" max="30" step="1" value={first.years}></label>
+      </form>
+      <div class="result" aria-live="polite">
+        <span>{t("emi.monthly")}</span>
+        <strong><span id="emiOut" aria-hidden="true">{rupees(result.emi)}</span><span class="sr" id="emiSay">{rupees(result.emi)}</span></strong>
+        <div class="share" id="emiShare" aria-hidden="true" style={`--s:${result.share}`}><i></i></div>
+        <dl><dt class="k1">{t("emi.loan")}</dt><dd id="emiLoan">{rupees(result.loan)}</dd><dt class="k2">{t("emi.interest")}</dt><dd id="emiInterest">{rupees(result.interest)}</dd></dl>
+        <a class="btn btn-wa btn-block" id="emiWa" target="_blank" rel="noopener" data-tap="loan" href={wa(t("wa.loan"))}><svg class="ic"><use href="#i-wa"/></svg><span>{t("emi.cta")}</span></a>
+        <p class="note">{t("emi.note")}</p>
+      </div>
+    </div>
+  </div>
+</section>

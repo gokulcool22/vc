@@ -1,0 +1,19 @@
+---
+import { text } from "../../lib/text.js";
+import site from "../../data/site.js";
+const { lang } = Astro.props;
+const t = text(lang);
+---
+{/* Real customer reviews only: put them in src/data/i18n.js (rev.1 to rev.3), then set showReviews to true in src/data/site.js */}
+{site.showReviews && (
+<section id="reviews" class="section tint">
+  <div class="container">
+    <div class="head"><h2>{t("rev.title")}</h2></div>
+    <div class="quotes">
+      <blockquote><p>{t("rev.1")}</p><cite>{t("rev.1n")}</cite></blockquote>
+      <blockquote><p>{t("rev.2")}</p><cite>{t("rev.2n")}</cite></blockquote>
+      <blockquote><p>{t("rev.3")}</p><cite>{t("rev.3n")}</cite></blockquote>
+    </div>
+  </div>
+</section>
+)}

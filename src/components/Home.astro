@@ -1,0 +1,25 @@
+---
+import Hero from "./sections/Hero.astro";
+import Projects from "./sections/Projects.astro";
+import Properties from "./sections/Properties.astro";
+import Services from "./sections/Services.astro";
+import Process from "./sections/Process.astro";
+import Loans from "./sections/Loans.astro";
+import About from "./sections/About.astro";
+import Reviews from "./sections/Reviews.astro";
+import Faq from "./sections/Faq.astro";
+import Contact from "./sections/Contact.astro";
+const { lang } = Astro.props;
+---
+<main>
+  <Hero lang={lang} />
+  <Projects lang={lang} />
+  <Properties lang={lang} />
+  <Services lang={lang} />
+  <Process lang={lang} />
+  <Loans lang={lang} />
+  <About lang={lang} />
+  <Reviews lang={lang} />
+  <Faq lang={lang} />
+  <Contact lang={lang} />
+</main>

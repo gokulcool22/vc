@@ -1,0 +1,18 @@
+---
+import { text, wa } from "../../lib/text.js";
+const { lang } = Astro.props;
+const t = text(lang);
+---
+<section id="services" class="section tint">
+  <div class="container beside">
+    <div><h2>{t("svc.title")}</h2><p class="sub">{t("svc.sub")}</p></div>
+    <div class="rows">
+      <article class="row"><h3>{t("svc.1.t")}</h3><p>{t("svc.1.d")}</p>
+        <a class="ask" href={wa(t("svc.1.wa"))} target="_blank" rel="noopener" data-tap="plots"><svg class="ic"><use href="#i-wa"/></svg><span>{t("svc.1.ask")}</span></a></article>
+      <article class="row"><h3>{t("svc.2.t")}</h3><p>{t("svc.2.d")}</p>
+        <a class="ask" href={wa(t("svc.2.wa"))} target="_blank" rel="noopener" data-tap="building"><svg class="ic"><use href="#i-wa"/></svg><span>{t("svc.2.ask")}</span></a></article>
+      <article class="row"><h3>{t("svc.3.t")}</h3><p>{t("svc.3.d")}</p>
+        <a class="ask" href={wa(t("svc.3.wa"))} target="_blank" rel="noopener" data-tap="buy-sell"><svg class="ic"><use href="#i-wa"/></svg><span>{t("svc.3.ask")}</span></a></article>
+    </div>
+  </div>
+</section>

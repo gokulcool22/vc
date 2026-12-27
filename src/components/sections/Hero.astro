@@ -1,0 +1,38 @@
+---
+import { text, wa } from "../../lib/text.js";
+import projects from "../../data/projects.js";
+const { lang } = Astro.props;
+const t = text(lang);
+const alt = (id) => projects.find((p) => p.id === id).alt[lang];
+---
+<section class="hero">
+  <div class="garland" aria-hidden="true"></div>
+  <div class="star" aria-hidden="true"><i></i><svg viewBox="0 0 120 150"><path class="f0" d="M60 60L60.0 6.0L73.5 41.4Z"/><path class="f1" d="M60 60L73.5 41.4L111.4 43.3Z"/><path class="f0" d="M60 60L111.4 43.3L81.9 67.1Z"/><path class="f1" d="M60 60L81.9 67.1L91.7 103.7Z"/><path class="f0" d="M60 60L91.7 103.7L60.0 83.0Z"/><path class="f1" d="M60 60L60.0 83.0L28.3 103.7Z"/><path class="f0" d="M60 60L28.3 103.7L38.1 67.1Z"/><path class="f1" d="M60 60L38.1 67.1L8.6 43.3Z"/><path class="f0" d="M60 60L8.6 43.3L46.5 41.4Z"/><path class="f1" d="M60 60L46.5 41.4L60.0 6.0Z"/><circle cx="60" cy="60" r="5" class="hub"/><path class="tassel" d="M60 82V112M60 112L52 146M60 112L57 148M60 112L63 148M60 112L68 146"/></svg></div>
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <h1>{t("hero.title").split("\n").map((s) => <><span class="ln"><span>{s}</span></span>{" "}</>)}</h1>
+        <p class="lead">{t("hero.sub")}</p>
+        <div class="hero-cta">
+          <a class="btn btn-wa" href={wa(t("wa.general"))} target="_blank" rel="noopener" data-tap="general"><svg class="ic"><use href="#i-wa"/></svg><span>{t("cta.enquire")}</span></a>
+          <a class="btn btn-line" href="#projects">{t("cta.view")}</a>
+        </div>
+      </div>
+      <figure class="hero-photo"><div class="frame" id="heroPhoto"><img src="/assets/projects/house-exterior-1.webp" srcset="/assets/projects/house-exterior-1-sm.webp 520w, /assets/projects/house-exterior-1.webp 1009w" sizes="(min-width:900px) 560px, 92vw" width="1009" height="992" alt={alt("house-exterior-1")} fetchpriority="high"><svg class="draw" viewBox="0 0 1009 992" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path pathLength="1" style="--i:0" d="M0 632H96V905"/><path pathLength="1" style="--i:1" d="M96 905H330"/><path pathLength="1" style="--i:2" d="M330 905V627H527V884H1009"/><path pathLength="1" style="--i:3" d="M190 566V345H361L432 334V110L843 94L854 682L540 688"/><path pathLength="1" style="--i:4" d="M843 112L564 122V140L745 134Q788 140 789 175L797 640"/><path pathLength="1" style="--i:5" d="M190 440L361 438H508V337L361 341V450"/><path pathLength="1" style="--i:6" d="M190 408H238Q240 345 300 343H360"/><path pathLength="1" style="--i:7" d="M190 566H426V627"/><path pathLength="1" style="--i:8" d="M274 570V790"/><path pathLength="1" style="--i:9" d="M365 170L428 164V277L392 279Z"/><path pathLength="1" style="--i:10" d="M637 226L775 220L779 432L643 436Z"/><path pathLength="1" style="--i:11" d="M649 241L760 237L766 420L652 424Z"/><path pathLength="1" style="--i:12" d="M649 270L761 267M650 300L762 297M651 330L763 327M651 360L764 357M652 390L765 387"/><path pathLength="1" style="--i:13" d="M430 185L789 173M430 212L789 200M431 245L637 239M431 275L637 268M508 337L637 334M508 367L638 362M508 400L640 396M508 429L642 425M426 552L796 542M426 610L797 598"/><path pathLength="1" style="--i:14" d="M680 188a23 23 0 1 0 46 0a23 23 0 1 0-46 0M267 390a19 19 0 1 0 38 0a19 19 0 1 0-38 0"/><path pathLength="1" style="--i:15" d="M283 519H377V557H283ZM414 373H456V415H414ZM812 497H838V648H815Z"/><path pathLength="1" style="--i:16" d="M112 795V635H330M112 690H330M112 795H330"/><path pathLength="1" style="--i:17" d="M135 635V795M164 635V795M193 635V795M222 635V795M250 635V795M279 635V795M308 635V795"/><path pathLength="1" style="--i:18" d="M535 780V628L1009 620M535 690L1009 682M535 787L1009 778M820 625V876"/><path pathLength="1" style="--i:19" d="M560 625V783M589 625V783M617 625V783M646 625V783M675 625V783M703 625V783M732 625V783M761 625V783M789 625V783M818 625V783M847 625V783M875 625V783M904 625V783M933 625V783M961 625V783M990 625V783"/><path pathLength="1" style="--i:20" d="M50 912H330M20 960H380V907M20 960V992M380 960V992"/></svg></div><figcaption>{t("hero.cap")}</figcaption></figure>
+<script is:inline>
+/* Blueprint-to-photo: inline so the photo never flashes before the drawing starts. */
+(function (f) {
+  if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  f.classList.add("bp");
+  var o = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { f.classList.add("go"); o.disconnect(); } }, { threshold: 0.1, rootMargin: "0px 0px -80px 0px" });
+  o.observe(f);
+})(document.getElementById("heroPhoto"));
+</script>
+    </div>
+    <ul class="facts">
+      <li><strong>{t("hl.1.t")}</strong><span>{t("hl.1.d")}</span></li>
+      <li><strong>{t("hl.2.t")}</strong><span>{t("hl.2.d")}</span></li>
+      <li><strong>{t("hl.3.t")}</strong><span>{t("hl.3.d")}</span></li>
+    </ul>
+  </div>
+</section>

@@ -1,0 +1,19 @@
+{
+  "name": "vasantham-website",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@fontsource/anek-tamil": "6.0.0",
+    "@fontsource/hind-madurai": "6.0.0",
+    "@vercel/analytics": "2.0.1",
+    "astro": "7.5.3"
+  }
+}

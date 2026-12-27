@@ -1,0 +1,37 @@
+---
+import { text, wa } from "../../lib/text.js";
+import site from "../../data/site.js";
+const { lang } = Astro.props;
+const t = text(lang);
+---
+<section id="contact" class="section">
+  <div class="container beside">
+    <div>
+      <h2>{t("find.title")}</h2>
+      <p class="sub">{t("find.sub")}</p>
+      <dl class="contact-list">
+        <div><dt>{t("contact.phone")}</dt><dd><a href={`tel:${site.phone}`}>{site.phoneDisplay}</a></dd></div>
+        <div><dt>{t("contact.email")}</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>
+        <div><dt>{t("contact.addr")}</dt><dd>{site.address[lang]}</dd></div>
+        {site.hours && <div><dt>{t("contact.hours")}</dt><dd>{site.hours[lang]}</dd></div>}
+      </dl>
+    </div>
+    <div class="form" id="finder"><div class="fields">
+      <div class="wide"><fieldset class="picks"><legend>{t("find.type")}</legend>
+        <label><input type="radio" name="need" value="plot" checked><span>{t("find.plot")}</span></label>
+        <label><input type="radio" name="need" value="house"><span>{t("find.house")}</span></label>
+        <label><input type="radio" name="need" value="build"><span>{t("find.build")}</span></label>
+        <label><input type="radio" name="need" value="sell"><span>{t("find.sell")}</span></label>
+      </fieldset></div>
+      <label><span>{t("find.area")}</span><input id="findArea" type="text" maxlength="60" autocomplete="off"></label>
+      <label><span>{t("find.budget")}</span><select id="findBudget">
+          <option value="b0">{t("find.b0")}</option>
+          <option value="b1">{t("find.b1")}</option>
+          <option value="b2">{t("find.b2")}</option>
+          <option value="b3">{t("find.b3")}</option>
+          <option value="b4">{t("find.b4")}</option>
+        </select></label>
+      <a class="btn btn-wa btn-block wide" id="findWa" target="_blank" rel="noopener" data-tap="enquiry-form" href={wa(t("wa.general"))}><svg class="ic"><use href="#i-wa"/></svg><span>{t("find.cta")}</span></a>
+    </div></div>
+  </div>
+</section>

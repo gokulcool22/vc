@@ -1,0 +1,20 @@
+---
+import { text } from "../../lib/text.js";
+const { lang } = Astro.props;
+const t = text(lang);
+---
+<section id="process" class="section">
+  <div class="container">
+    <div class="head"><h2>{t("steps.title")}</h2></div>
+    <div class="path" id="path">
+    <span class="path-line" aria-hidden="true"><i></i></span>
+    <ol class="steps">
+      <li><span class="step-n">1</span><h3>{t("steps.1.t")}</h3><p>{t("steps.1.d")}</p></li>
+      <li><span class="step-n">2</span><h3>{t("steps.2.t")}</h3><p>{t("steps.2.d")}</p></li>
+      <li><span class="step-n">3</span><h3>{t("steps.3.t")}</h3><p>{t("steps.3.d")}</p></li>
+      <li><span class="step-n">4</span><h3>{t("steps.4.t")}</h3><p>{t("steps.4.d")}</p></li>
+    </ol>
+    <svg class="path-home" viewBox="0 0 48 48" aria-hidden="true"><path pathLength="1" d="M5 24L24 7L43 24M11 20V41H37V20M20 41V29H28V41"/></svg>
+    </div>
+  </div>
+</section>

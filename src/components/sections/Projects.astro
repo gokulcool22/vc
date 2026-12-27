@@ -1,0 +1,20 @@
+---
+import { text } from "../../lib/text.js";
+import projects from "../../data/projects.js";
+const { lang } = Astro.props;
+const t = text(lang);
+---
+<section id="projects" class="section">
+  <div class="container">
+    <div class="head"><h2>{t("projects.title")}</h2><p class="sub">{t("projects.sub")}</p></div>
+    <div class="gallery" id="gallery">
+      {projects.map((p, i) => (
+        <button type="button" class:list={["g-item", { on: i === 0 }]} style={`--i:${i}`} aria-label={p.alt[lang]} data-src={p.src} data-w={p.w} data-h={p.h}>
+          <img loading="lazy" src={p.thumb} srcset={`${p.thumb} ${p.tw}w, ${p.src} ${p.w}w`} sizes="(min-width:1000px) 590px, (min-width:640px) 48vw, 82vw" width={p.tw} height={p.th} alt={p.alt[lang]} />
+          <span class="g-name" aria-hidden="true">{p.name[lang]}</span>
+        </button>
+      ))}
+    </div>
+    <p class="g-count" id="gCount" aria-hidden="true">1 / {projects.length}</p>
+  </div>
+</section>

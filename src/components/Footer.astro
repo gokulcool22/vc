@@ -1,0 +1,22 @@
+---
+import { text, wa } from "../lib/text.js";
+import site from "../data/site.js";
+const { lang } = Astro.props;
+const t = text(lang);
+---
+<footer class="footer">
+  <div class="garland" aria-hidden="true"></div>
+  <div class="container footer-in">
+    <div><strong>Vasantham Constructions</strong><p>{t("footer.areas")}</p></div>
+    <nav aria-label="Footer">
+      <a href="#projects">{t("nav.projects")}</a><a href="#services">{t("nav.services")}</a><a href="#loans">{t("nav.loans")}</a><a href="#contact">{t("nav.contact")}</a>
+    </nav>
+    <p class="legal">© <span>{new Date().getFullYear()}</span> Vasantham Constructions. <span>{t("footer.rights")}</span></p>
+  </div>
+</footer>
+
+<a class="wa-float" href={wa(t("wa.general"))} target="_blank" rel="noopener" data-tap="general" aria-label="WhatsApp"><svg class="ic"><use href="#i-wa"/></svg></a>
+<div class="mobile-bar">
+  <a class="btn btn-line" href={`tel:${site.phone}`} data-tap="call"><span>{t("cta.call")}</span></a>
+  <a class="btn btn-wa" href={wa(t("wa.general"))} target="_blank" rel="noopener" data-tap="general"><svg class="ic"><use href="#i-wa"/></svg><span>{t("cta.enquireShort")}</span></a>
+</div>

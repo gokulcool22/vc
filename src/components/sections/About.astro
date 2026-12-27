@@ -1,0 +1,13 @@
+---
+import { text } from "../../lib/text.js";
+import projects from "../../data/projects.js";
+const { lang } = Astro.props;
+const t = text(lang);
+const alt = (id) => projects.find((p) => p.id === id).alt[lang];
+---
+<section id="about" class="section about">
+  <div class="container beside">
+    <div class="pic"><img src="/assets/projects/living-hall-2.webp" srcset="/assets/projects/living-hall-2-sm.webp 520w, /assets/projects/living-hall-2.webp 1155w" sizes="(min-width:900px) 560px, 92vw" width="1155" height="864" alt={alt("living-hall-2")} loading="lazy"></div>
+    <div><h2>{t("about.title")}</h2><p>{t("about.p1")}</p><p>{t("about.p2")}</p></div>
+  </div>
+</section>

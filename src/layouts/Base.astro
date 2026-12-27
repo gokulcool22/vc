@@ -1,0 +1,72 @@
+---
+import { Font } from "astro:assets";
+import "../styles/styles.css";
+import site from "../data/site.js";
+import { text } from "../lib/text.js";
+import Icons from "../components/Icons.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+
+const { lang } = Astro.props;
+const t = text(lang);
+const url = (path) => new URL(path, Astro.site).href;
+const here = url(lang === "ta" ? "/ta/" : "/");
+const business = {
+  "@context": "https://schema.org", "@type": "RealEstateAgent", "@id": url("/#business"), name: site.name, url: url("/"),
+  telephone: site.phone, email: site.email, logo: url("/assets/logo.png"), image: url("/assets/og.jpg"),
+  areaServed: "Chennai, Tamil Nadu", description: t("meta.desc"),
+};
+/* the only texts the browser script needs */
+const strings = Object.fromEntries(["projects.title", "lb.close", "lb.prev", "lb.next", "emi.price", "emi.loan", "emi.years", "emi.note", "emi.invalid", "emi.msg", "find.msg", "find.area", "find.budget"].map((k) => [k, t(k)]));
+---
+<!DOCTYPE html>
+<html lang={lang}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{t("meta.title")}</title>
+<meta name="description" content={t("meta.desc")}>
+<link rel="canonical" href={here}>
+<link rel="alternate" hreflang="en" href={url("/")}>
+<link rel="alternate" hreflang="ta" href={url("/ta/")}>
+<link rel="alternate" hreflang="x-default" href={url("/")}>
+<meta property="og:title" content={t("meta.title")}>
+<meta property="og:description" content={t("meta.desc")}>
+<meta property="og:image" content={url("/assets/og.jpg")}>
+<meta property="og:type" content="website">
+<meta property="og:url" content={here}>
+<meta property="og:locale" content={lang === "ta" ? "ta_IN" : "en_IN"}>
+<meta name="theme-color" content="#0d1f37">
+<link rel="icon" href="/assets/favicon.png" type="image/png">
+<Font cssVariable="--font-head" />
+<Font cssVariable="--font-text" />
+{lang === "en" && <script is:inline>
+/* Visitors who chose Tamil before come back to Tamil */
+try { if (localStorage.getItem("lang") === "ta") location.replace("/ta/" + location.search + location.hash); } catch (e) {}
+</script>}
+<script type="application/ld+json" is:inline set:html={JSON.stringify(business)} />
+<script is:inline>
+/* Festive season: decorations show until the end of 1 January 2027 (Chennai time), then switch themselves off.
+   To preview any time, open the page with ?festive=christmas, ?festive=newyear or ?festive=off */
+(function () {
+  var day = new Date(Date.now() + 19800000).toISOString().slice(0, 10), q = /[?&]festive=(\w+)/.exec(location.search);
+  var mode = q ? q[1] : day >= "2026-12-24" && day <= "2026-12-25" ? "christmas" : day > "2026-12-25" && day <= "2027-01-01" ? "newyear" : "";
+  if (mode !== "christmas" && mode !== "newyear") return;
+  document.documentElement.classList.add("festive");
+  window.FESTIVE = mode;
+  try { if (localStorage.getItem("festiveClosed") === mode) document.documentElement.classList.add("no-ribbon"); } catch (e) {}
+})();
+</script>
+</head>
+<body>
+<Icons />
+<Header lang={lang} />
+<slot />
+<Footer lang={lang} />
+<script type="application/json" id="strings" is:inline set:html={JSON.stringify(strings)} />
+<script>
+  import "../scripts/main.js";
+  import "../scripts/stats.js";
+</script>
+</body>
+</html>

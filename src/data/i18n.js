@@ -1,6 +1,8 @@
 // English / Tamil strings. Elements use data-i18n="key" (text) or data-i18n-attr="attr:key".
-window.I18N = {
+export default {
   en: {
+    "meta.title":"Vasantham Constructions | Plots, Villas & Homes in Chennai",
+    "meta.desc":"Plots, villas and independent houses in Chennai from a team with 15 years of experience. Legal verification included. Home loan help up to 80%, subject to bank approval.",
     "nav.skip":"Skip to content","nav.about":"About","nav.services":"Services","nav.properties":"Properties","nav.loans":"Home Loans","nav.reviews":"Testimonials","nav.contact":"Contact",
     "cta.enquire":"Enquire on WhatsApp","cta.view":"See homes we built","cta.call":"Call Us","cta.enquireShort":"Enquire",
     "hero.eyebrow":"Chennai · 15 Years of Trust","hero.title":"Your own plot.\nYour own home.",
@@ -101,6 +103,8 @@ window.I18N = {
     "wa.loan":"Hello Vasantham Constructions, I would like to know about home loan assistance."
   },
   ta: {
+    "meta.title":"வசந்தம் கன்ஸ்ட்ரக்ஷன்ஸ் | சென்னையில் மனை, வில்லா, வீடு",
+    "meta.desc":"சென்னையில் மனைகள், வில்லாக்கள், தனி வீடுகள். 15 ஆண்டு அனுபவம். சட்ட சரிபார்ப்பு உண்டு. வங்கி ஒப்புதலுக்கு உட்பட்டு 80% வரை வீட்டுக் கடன் உதவி.",
     "nav.skip":"உள்ளடக்கத்திற்குச் செல்ல","nav.about":"எங்களைப் பற்றி","nav.services":"சேவைகள்","nav.properties":"சொத்துகள்","nav.loans":"வீட்டுக் கடன்","nav.reviews":"வாடிக்கையாளர் கருத்து","nav.contact":"தொடர்புக்கு",
     "cta.enquire":"வாட்ஸ்அப்பில் விசாரிக்க","cta.view":"நாங்கள் கட்டிய வீடுகள்","cta.call":"அழைக்க","cta.enquireShort":"விசாரிக்க",
     "hero.eyebrow":"சென்னை · 15 ஆண்டுகால நம்பிக்கை","hero.title":"உங்கள் சொந்த மனை.\nஉங்கள் சொந்த வீடு.",

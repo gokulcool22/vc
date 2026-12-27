@@ -1,7 +1,7 @@
 // Property listings. Entries marked sample: true are never shown on the site.
 // Replace placeholder entries and add photo paths in `images`
-// (e.g. images: ["assets/properties/plot1-1.jpg"]). With no images a tasteful placeholder is shown.
-window.PROPERTIES = [
+// (e.g. images: ["/assets/properties/plot1-1.jpg"]). With no images a tasteful placeholder is shown.
+export default [
   {
     id: "p1", sample: true, type: "plot",
     title: { en: "Residential Plots", ta: "குடியிருப்பு மனைகள்" },

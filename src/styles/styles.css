@@ -6,7 +6,7 @@
   --gold:#d5a575;--gold-l:#ebd6bb;--sand:#f4e7d6;--muted-d:#e1c3a1;
   --page:#fcf7ef;--line:#e3d2bb;--ink:#0d1f37;--soft:#46546b;--bronze:#80521f;
   --wa:#1a7544;--wa-d:#145c36;
-  --head:"Anek Tamil",system-ui,sans-serif;--text:"Hind Madurai",system-ui,sans-serif;
+  --head:var(--font-head),system-ui,sans-serif;--text:var(--font-text),system-ui,sans-serif;
   --r:8px;--ease:cubic-bezier(.2,.7,.2,1);
 }
 *,*::before,*::after{box-sizing:border-box}
@@ -54,7 +54,7 @@ p{text-wrap:pretty}
 .menu a:hover,.menu a[aria-current]{background-size:100% 2px}
 .progress{display:none}
 .nav-actions{display:flex;align-items:center;gap:8px}
-.lang{min-height:44px;padding:4px 14px;border:1.5px solid var(--line);border-radius:var(--r);background:none;font-weight:600;cursor:pointer}
+.lang{display:inline-flex;align-items:center;color:var(--ink);text-decoration:none;min-height:44px;padding:4px 14px;border:1.5px solid var(--line);border-radius:var(--r);background:none;font-weight:600;cursor:pointer}
 .lang:hover{border-color:var(--bronze)}
 .burger{display:none;width:44px;height:44px;border:0;background:none;padding:10px;cursor:pointer}
 .burger span{display:block;height:2.5px;margin:5px 0;background:var(--ink);border-radius:2px}
@@ -290,9 +290,9 @@ html[lang=ta] .faq summary{font-size:1.08rem;line-height:1.5}
 .star i{display:block;width:1px;height:6px;margin:0 auto -3px;background:var(--gold)}
 .star svg{width:100%;overflow:visible}
 .star .f0{fill:#ffd796}.star .f1{fill:#dd8a3c}.star .hub{fill:#fff3d6}.star .tassel{display:none}
-.festive .garland{display:block;position:absolute;z-index:2;inset:0 0 auto;height:72px;pointer-events:none;background:url(../assets/festive/garland.svg) 50% 0/360px 72px repeat-x}
-.garland::before,.garland::after{content:"";position:absolute;inset:0;background:url(../assets/festive/glow-a.svg) 50% 0/360px 72px repeat-x;animation:twinkle 4s ease-in-out infinite}
-.garland::after{background-image:url(../assets/festive/glow-b.svg);animation-delay:-2s}
+.festive .garland{display:block;position:absolute;z-index:2;inset:0 0 auto;height:72px;pointer-events:none;background:url(/assets/festive/garland.svg) 50% 0/360px 72px repeat-x}
+.garland::before,.garland::after{content:"";position:absolute;inset:0;background:url(/assets/festive/glow-a.svg) 50% 0/360px 72px repeat-x;animation:twinkle 4s ease-in-out infinite}
+.garland::after{background-image:url(/assets/festive/glow-b.svg);animation-delay:-2s}
 @keyframes twinkle{50%{opacity:.25}}
 .footer{position:relative}.festive .footer{padding-top:100px}
 @keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}

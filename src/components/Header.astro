@@ -1,0 +1,34 @@
+---
+import { text, wa } from "../lib/text.js";
+import { homes } from "../lib/homes.js";
+const { lang } = Astro.props;
+const other = lang === "en" ? { lang: "ta", path: "/ta/", label: "தமிழ்" } : { lang: "en", path: "/", label: "English" };
+const t = text(lang);
+---
+<a class="skip" href="#projects">{t("nav.skip")}</a>
+
+<div class="ribbon" id="ribbon">
+  <p data-newyear={t("fest.newyear")}>{t("fest.christmas")}</p>
+  <a class="ribbon-wa" href={wa(t("fest.wa"))} target="_blank" rel="noopener" data-tap="greeting"><svg class="ic"><use href="#i-wa"/></svg><span>{t("fest.cta")}</span></a>
+  <button type="button" class="ribbon-x" aria-label={t("fest.close")}>&times;</button>
+</div>
+<script is:inline>if (window.FESTIVE === "newyear") { var g = document.querySelector("#ribbon p"); g.textContent = g.dataset.newyear; }</script>
+<header class="site-header" id="top">
+  <span class="progress" aria-hidden="true"></span>
+  <div class="container nav">
+    <a href="#top" class="brand" aria-label="Vasantham Constructions"><img src="/assets/logo.png" alt="Vasantham Construction &amp; Builders" class="logo"></a>
+    <nav id="menu" class="menu" aria-label="Main">
+      <a href="#projects">{t("nav.projects")}</a>
+      {homes.length > 0 && <a href="#properties">{t("nav.properties")}</a>}
+      <a href="#services">{t("nav.services")}</a>
+      <a href="#loans">{t("nav.loans")}</a>
+      <a href="#about">{t("nav.about")}</a>
+      <a href="#contact">{t("nav.contact")}</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="lang" id="langBtn" href={other.path} lang={other.lang} hreflang={other.lang}>{other.label}</a>
+      <a class="btn btn-wa btn-sm" href={wa(t("wa.general"))} target="_blank" rel="noopener" data-tap="general"><svg class="ic"><use href="#i-wa"/></svg><span>{t("cta.enquireShort")}</span></a>
+      <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>

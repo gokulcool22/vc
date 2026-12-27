@@ -1,0 +1,36 @@
+---
+import { text, wa } from "../../lib/text.js";
+import { homes } from "../../lib/homes.js";
+import { placeholder } from "../../lib/homes.js";
+const { lang } = Astro.props;
+const t = text(lang);
+---
+{/* Appears once src/data/properties.js has a listing without sample: true */}
+{homes.length > 0 && (
+<section id="properties" class="section tint">
+  <div class="container">
+    <div class="head"><h2>{t("prop.title")}</h2></div>
+    <div class="filters" id="filters" role="group">
+      <button type="button" class="chip active" data-filter="all">{t("f.all")}</button>
+      <button type="button" class="chip" data-filter="plot">{t("f.plot")}</button>
+      <button type="button" class="chip" data-filter="villa">{t("f.villa")}</button>
+      <button type="button" class="chip" data-filter="house">{t("f.house")}</button>
+    </div>
+    <div class="props" id="props">
+      {homes.map((p) => (
+        <article class="prop" data-type={p.type}>
+          <div class="prop-img"><img loading="lazy" src={p.images?.[0] ?? placeholder(p.type)} alt={p.title[lang]} /></div>
+          <div class="prop-body">
+            <h3>{p.title[lang]}</h3>
+            <p class="loc"><svg class="ic"><use href="#i-pin"/></svg>{p.location[lang]}</p>
+            <p class="meta">{p.size[lang]}</p>
+            <p class="price">{p.price[lang]}</p>
+            <p>{p.desc[lang]}</p>
+            <a class="btn btn-wa btn-block" target="_blank" rel="noopener" data-tap={`property-${p.id}`} href={wa(`${t("wa.property")}${p.title[lang]} (${p.location[lang]})`)}><svg class="ic"><use href="#i-wa"/></svg>{t("prop.enquire")}</a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+)}
