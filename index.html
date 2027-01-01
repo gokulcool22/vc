@@ -21,15 +21,14 @@
 {"@context":"https://schema.org","@type":"RealEstateAgent","name":"Vasantham Constructions","url":"https://vc-tamil.vercel.app/","telephone":"+919940237375","email":"vasanthamconstructions06@gmail.com","logo":"https://vc-tamil.vercel.app/assets/logo.png","image":"https://vc-tamil.vercel.app/assets/og.jpg","areaServed":"Chennai, Tamil Nadu","description":"Residential plots, villas and independent houses in Chennai with legal verification and home loan assistance."}
 </script>
 <script>
-/* Festive season: decorations show until the end of 1 January 2027 (Chennai time), then switch themselves off.
-   To preview any time, open the page with ?festive=christmas, ?festive=newyear or ?festive=off */
+/* New Year greeting: shows until the end of 7 January 2027 (Chennai time), then switches itself off.
+   To preview any time, open the page with ?festive=newyear or ?festive=off */
 (function () {
   var day = new Date(Date.now() + 19800000).toISOString().slice(0, 10), q = /[?&]festive=(\w+)/.exec(location.search);
-  var mode = q ? q[1] : day >= "2026-12-24" && day <= "2026-12-25" ? "christmas" : day > "2026-12-25" && day <= "2027-01-01" ? "newyear" : "";
-  if (mode !== "christmas" && mode !== "newyear") return;
+  if (q ? q[1] !== "newyear" : day < "2026-12-31" || day > "2027-01-07") return;
   document.documentElement.classList.add("festive");
-  window.FESTIVE = mode;
-  try { if (localStorage.getItem("festiveClosed") === mode) document.documentElement.classList.add("no-ribbon"); } catch (e) {}
+  window.FESTIVE = "newyear";
+  try { if (localStorage.getItem("festiveClosed") === "newyear") document.documentElement.classList.add("no-ribbon"); } catch (e) {}
 })();
 </script>
 </head>
@@ -42,11 +41,10 @@
 </svg>
 
 <div class="ribbon" id="ribbon">
-  <p data-i18n="fest.christmas"></p>
+  <p id="greeting"></p>
   <a class="ribbon-wa" data-wa="fest.wa"><svg class="ic"><use href="#i-wa"/></svg><span data-i18n="fest.cta"></span></a>
   <button type="button" class="ribbon-x" data-i18n-label="fest.close">&times;</button>
 </div>
-<script>if (window.FESTIVE) document.querySelector("#ribbon p").setAttribute("data-i18n", "fest." + window.FESTIVE);</script>
 <header class="site-header" id="top">
   <span class="progress" aria-hidden="true"></span>
   <div class="container nav">
@@ -69,8 +67,7 @@
 
 <main>
 <section class="hero">
-  <div class="garland" aria-hidden="true"></div>
-  <div class="star" aria-hidden="true"><i></i><svg viewBox="0 0 120 150"><path class="f0" d="M60 60L60.0 6.0L73.5 41.4Z"/><path class="f1" d="M60 60L73.5 41.4L111.4 43.3Z"/><path class="f0" d="M60 60L111.4 43.3L81.9 67.1Z"/><path class="f1" d="M60 60L81.9 67.1L91.7 103.7Z"/><path class="f0" d="M60 60L91.7 103.7L60.0 83.0Z"/><path class="f1" d="M60 60L60.0 83.0L28.3 103.7Z"/><path class="f0" d="M60 60L28.3 103.7L38.1 67.1Z"/><path class="f1" d="M60 60L38.1 67.1L8.6 43.3Z"/><path class="f0" d="M60 60L8.6 43.3L46.5 41.4Z"/><path class="f1" d="M60 60L46.5 41.4L60.0 6.0Z"/><circle cx="60" cy="60" r="5" class="hub"/><path class="tassel" d="M60 82V112M60 112L52 146M60 112L57 148M60 112L63 148M60 112L68 146"/></svg></div>
+  <canvas class="fireworks" aria-hidden="true"></canvas>
   <div class="container">
     <div class="hero-grid">
       <div>
@@ -243,7 +240,6 @@
 </main>
 
 <footer class="footer">
-  <div class="garland" aria-hidden="true"></div>
   <div class="container footer-in">
     <div><strong>Vasantham Constructions</strong><p data-i18n="footer.areas"></p></div>
     <nav aria-label="Footer">

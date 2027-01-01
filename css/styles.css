@@ -278,26 +278,21 @@ html[lang=ta] .faq summary{font-size:1.08rem;line-height:1.5}
   @keyframes drift{from{transform:scale(1.14) translateY(-5%)}to{transform:scale(1.14) translateY(5%)}}
 }
 
-/* festive season (html.festive is set by date in index.html) */
-.ribbon,.star,.garland{display:none}
+/* festive season (html.festive is set by date in the page head) */
+.ribbon,.fireworks{display:none}
 .festive:not(.no-ribbon) .ribbon{display:flex;align-items:center;justify-content:center;gap:4px 18px;position:relative;z-index:60;min-height:46px;padding:2px 54px 2px 20px;background:var(--gold);color:var(--deep)}
 .ribbon p{font-weight:500;line-height:1.35}
 .ribbon-wa{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:var(--deep);font-weight:600;white-space:nowrap;text-underline-offset:4px}
 .ribbon-x{position:absolute;right:4px;top:calc(50% - 22px);width:44px;height:44px;border:0;background:none;font-size:1.6rem;line-height:1;cursor:pointer}
 .ribbon :focus-visible{outline-color:var(--deep)!important;outline-offset:-3px}
 @media(max-width:639px){.festive .ribbon{justify-content:space-between}.ribbon p{font-size:.98rem}.ribbon-wa{min-width:40px;justify-content:center}.ribbon-wa span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
-.festive .star{display:block;position:absolute;z-index:3;top:0;right:18px;width:50px;transform-origin:50% 0;pointer-events:none;animation:sway 7s ease-in-out infinite}
-.star i{display:block;width:1px;height:6px;margin:0 auto -3px;background:var(--gold)}
-.star svg{width:100%;overflow:visible}
-.star .f0{fill:#ffd796}.star .f1{fill:#dd8a3c}.star .hub{fill:#fff3d6}.star .tassel{display:none}
-.festive .garland{display:block;position:absolute;z-index:2;inset:0 0 auto;height:72px;pointer-events:none;background:url(../assets/festive/garland.svg) 50% 0/360px 72px repeat-x}
-.garland::before,.garland::after{content:"";position:absolute;inset:0;background:url(../assets/festive/glow-a.svg) 50% 0/360px 72px repeat-x;animation:twinkle 4s ease-in-out infinite}
-.garland::after{background-image:url(../assets/festive/glow-b.svg);animation-delay:-2s}
-@keyframes twinkle{50%{opacity:.25}}
-.footer{position:relative}.festive .footer{padding-top:100px}
-@keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
-@media(max-width:639px){.festive .hero-grid{padding-top:104px}.festive .star{top:24px}}
-@media(min-width:640px){.festive .hero-grid{padding-top:104px}}
-@media(min-width:900px){.festive .star{width:92px;right:auto;left:calc(50% + 22px)}.star i{height:44px}.star .tassel{display:block;fill:none;stroke:#dd8a3c;stroke-width:2.5;stroke-linecap:round}}
+.festive .fireworks{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero>.container{position:relative}
+.flip{display:inline-block;position:relative;overflow:hidden;vertical-align:bottom}
+.flip b{font-weight:inherit;display:block}.flip i{font-style:normal;position:absolute;left:0;top:0;transform:translateY(-110%)}
+.festive .flip b{animation:digitIn .7s .9s cubic-bezier(.3,1.3,.5,1) backwards}
+.festive .flip i{animation:digitOut .7s .9s cubic-bezier(.3,1.3,.5,1) backwards}
+@keyframes digitIn{from{transform:translateY(110%)}}
+@keyframes digitOut{from{transform:none}}
 
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.progress{display:none}}
