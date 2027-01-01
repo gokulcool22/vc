@@ -81,6 +81,43 @@ if ("IntersectionObserver" in window) {
   draw();
 })();
 
+/* ---- New Year: a few small fireworks behind the headline, once per page load ---- */
+(function () {
+  var c = $(".fireworks"), root = document.documentElement;
+  if (!window.FESTIVE || root.classList.contains("no-ribbon") || reduce || !c.getContext) return;
+  var g = c.getContext("2d"), W = c.clientWidth, H = Math.min(c.clientHeight, window.innerHeight), d = Math.min(2, window.devicePixelRatio || 1);
+  c.width = W * d; c.height = c.clientHeight * d; g.scale(d, d); g.lineCap = "round";
+  var wide = W >= 900, R = wide ? 150 : 95, GOLD = ["#d5a575", "#ffd796"], SAND = ["#ebd6bb", "#fff3d6"], GREEN = ["#4fae78", "#a5dcb9"];
+  /* when (ms), where (share of the visible area), colours, size */
+  var shows = (wide ? [[700, .47, .2, GOLD, 1], [1500, .05, .17, GREEN, .7], [2200, .33, .16, SAND, .85], [3100, .95, .3, GOLD, .8], [3800, .44, .62, GREEN, .75], [4600, .2, .14, GOLD, 1]]
+    : [[700, .8, .1, GOLD, 1], [1600, .18, .08, GREEN, .75], [2500, .88, .34, SAND, .8], [3400, .5, .09, GOLD, .9], [4300, .84, .14, GREEN, .8]]).map(function (s) {
+    var n = Math.round(34 * s[4]) + 10, sparks = [];
+    for (var i = 0; i < n; i++) sparks.push({ a: i / n * 6.283 + Math.random() * .12, v: (.55 + .45 * Math.random()) * R * s[4], c: s[3][i % 2], w: i % 3 ? 1.6 : 2.4 });
+    return { t: s[0], x: s[1] * W, y: s[2] * H, sparks: sparks, c: s[3][1] };
+  });
+  var UP = 450, LIFE = 1700, t0 = 0;
+  function at(s, p, k) { var e = 1 - Math.pow(1 - k, 3); return [s.x + Math.cos(p.a) * p.v * e, s.y + Math.sin(p.a) * p.v * e + 46 * k * k]; }
+  requestAnimationFrame(function frame(now) {
+    if (!t0) t0 = now;
+    var live = false; g.clearRect(0, 0, W, c.clientHeight);
+    shows.forEach(function (s) {
+      var t = now - t0 - s.t;
+      if (t < LIFE) live = true;
+      if (t < -UP || t > LIFE) return;
+      if (t < 0) {                                   /* the spark climbing up */
+        var q = 1 + t / UP, y = s.y + 130 * Math.pow(1 - q, 2);
+        g.globalAlpha = .8 * q; g.strokeStyle = s.c; g.lineWidth = 2; g.beginPath(); g.moveTo(s.x, y + 16 * (1 - q) + 3); g.lineTo(s.x, y); g.stroke(); return;
+      }
+      var k = t / LIFE;
+      s.sparks.forEach(function (p) {
+        var a = at(s, p, Math.max(0, k - .07)), b = at(s, p, k);
+        g.globalAlpha = Math.pow(1 - k, 1.4); g.strokeStyle = p.c; g.lineWidth = p.w; g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke();
+      });
+    });
+    if (live) requestAnimationFrame(frame); else g.clearRect(0, 0, W, c.clientHeight);
+  });
+})();
+
 /* ---- festive ribbon ---- */
 $(".ribbon-x").addEventListener("click", function () {
   document.documentElement.classList.add("no-ribbon");

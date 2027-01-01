@@ -4,15 +4,16 @@ import { homes } from "../lib/homes.js";
 const { lang } = Astro.props;
 const other = lang === "en" ? { lang: "ta", path: "/ta/", label: "தமிழ்" } : { lang: "en", path: "/", label: "English" };
 const t = text(lang);
+/* the last digit of 2027 rolls over from 6 */
+const [before, after] = t("fest.newyear").split("2027");
 ---
 <a class="skip" href="#projects">{t("nav.skip")}</a>
 
 <div class="ribbon" id="ribbon">
-  <p data-newyear={t("fest.newyear")}>{t("fest.christmas")}</p>
+  <p><span class="sr">{t("fest.newyear")}</span><span aria-hidden="true">{before}202<span class="flip"><i>6</i><b>7</b></span>{after}</span></p>
   <a class="ribbon-wa" href={wa(t("fest.wa"))} target="_blank" rel="noopener" data-tap="greeting"><svg class="ic"><use href="#i-wa"/></svg><span>{t("fest.cta")}</span></a>
   <button type="button" class="ribbon-x" aria-label={t("fest.close")}>&times;</button>
 </div>
-<script is:inline>if (window.FESTIVE === "newyear") { var g = document.querySelector("#ribbon p"); g.textContent = g.dataset.newyear; }</script>
 <header class="site-header" id="top">
   <span class="progress" aria-hidden="true"></span>
   <div class="container nav">

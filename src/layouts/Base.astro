@@ -46,15 +46,14 @@ try { if (localStorage.getItem("lang") === "ta") location.replace("/ta/" + locat
 </script>}
 <script type="application/ld+json" is:inline set:html={JSON.stringify(business)} />
 <script is:inline>
-/* Festive season: decorations show until the end of 1 January 2027 (Chennai time), then switch themselves off.
-   To preview any time, open the page with ?festive=christmas, ?festive=newyear or ?festive=off */
+/* New Year greeting: shows until the end of 7 January 2027 (Chennai time), then switches itself off.
+   To preview any time, open the page with ?festive=newyear or ?festive=off */
 (function () {
   var day = new Date(Date.now() + 19800000).toISOString().slice(0, 10), q = /[?&]festive=(\w+)/.exec(location.search);
-  var mode = q ? q[1] : day >= "2026-12-24" && day <= "2026-12-25" ? "christmas" : day > "2026-12-25" && day <= "2027-01-01" ? "newyear" : "";
-  if (mode !== "christmas" && mode !== "newyear") return;
+  if (q ? q[1] !== "newyear" : day < "2026-12-31" || day > "2027-01-07") return;
   document.documentElement.classList.add("festive");
-  window.FESTIVE = mode;
-  try { if (localStorage.getItem("festiveClosed") === mode) document.documentElement.classList.add("no-ribbon"); } catch (e) {}
+  window.FESTIVE = "newyear";
+  try { if (localStorage.getItem("festiveClosed") === "newyear") document.documentElement.classList.add("no-ribbon"); } catch (e) {}
 })();
 </script>
 </head>
